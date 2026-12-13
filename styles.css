@@ -106,9 +106,11 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 }
 .bar.scrolled { background: rgba(238, 246, 244, .86); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); box-shadow: 0 1px 0 var(--line-l); }
 .bar.deep { background: rgba(6, 34, 58, .78); color: var(--foam); box-shadow: 0 1px 0 var(--line-d); }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--display); font-size: 1.02rem; letter-spacing: -.01em; line-height: 1.1; }
-.brand b { font-weight: 600; }
-.brand-mark { width: 30px; height: 30px; display: block; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand-name { display: flex; flex-direction: column; font-family: "Unbounded", var(--display); line-height: 1.05; }
+.brand-name b { font-weight: 600; font-size: 1.12rem; letter-spacing: -.02em; }
+.brand-name span { font-weight: 500; font-size: .74rem; letter-spacing: 0; opacity: .85; margin-top: 2px; }
+.brand-mark { width: 44px; height: 44px; display: block; }
 .brand-mark.on-dark { display: none; }
 .bar.deep .brand-mark.on-light { display: none; }
 .bar.deep .brand-mark.on-dark { display: block; }
@@ -557,7 +559,7 @@ input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 
 .founder img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--amber), 0 16px 32px -14px rgba(0, 0, 0, .7); }
 .founder figcaption { display: flex; flex-direction: column; font-size: .95rem; color: var(--foam-2); line-height: 1.3; }
 .founder figcaption b { font-family: var(--display); font-size: 1.5rem; font-weight: 600; color: var(--foam); letter-spacing: -.01em; margin-top: 2px; }
-.close-logo { display: block; width: 290px; max-width: 70%; height: auto; margin-top: var(--s6); }
+.close-logo { display: block; width: 460px; max-width: 86%; height: auto; margin-top: var(--s6); }
 .fine { font-size: .8rem !important; color: var(--foam-3) !important; margin-top: var(--s6) !important; padding-top: var(--s3); border-top: 1px solid var(--line-d); max-width: none !important; }
 
 /* click ripples on deep water */
@@ -612,7 +614,10 @@ input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 
   .drop-label b { font-size: .95rem; }
   .drop-label span { font-size: .74rem; }
   .soundings { padding-top: var(--s4); }
-  .brand { font-size: .9rem; white-space: nowrap; }
+  .brand { white-space: nowrap; }
+  .brand-mark { width: 38px; height: 38px; }
+  .brand-name b { font-size: 1rem; }
+  .brand-name span { font-size: .66rem; }
   .bar { padding-block: 10px; }
   .eyepiece { width: calc(100% - 24px); }
   .research-index a { grid-template-columns: 1fr auto; gap: 2px 12px; }

@@ -1,7 +1,7 @@
-import { initHero } from './hero.js';
-import { initCalc } from './calc.js';
-import { initScope } from './scope.js';
-import { initLab } from './lab.js';
+import { initHero } from './hero.js?v=20261213b';
+import { initCalc } from './calc.js?v=20261213b';
+import { initScope } from './scope.js?v=20261213b';
+import { initLab } from './lab.js?v=20261213b';
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.documentElement.classList.add('js');

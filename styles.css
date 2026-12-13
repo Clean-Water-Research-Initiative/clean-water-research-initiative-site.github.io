@@ -738,7 +738,8 @@ strong { font-weight: 700; color: var(--foam); }
 .marquee-hero .marquee-track img.lg-white { filter: brightness(0); opacity: .78; }
 .marquee-hero .marquee-track .lg-ajas { height: 40px; }
 .marquee-hero .marquee-track .lg-csrsef { height: 40px; }
-.marquee-hero .marquee-track .lg-wssef { height: 62px; }
+.marquee-hero .marquee-track .lg-wssef { height: 64px; }
+.marquee-hero .marquee-track img.lg-wssef, .marquee-hero .marquee-track img.lg-csrsef { filter: none; opacity: 1; }
 .marquee-hero .marquee-track .lg-springer { height: 26px; max-width: 240px; }
 .marquee-hero .marquee-track .lg-aaas { height: 52px; max-width: 200px; }
 .marquee-hero .marquee-track img:hover { filter: none; opacity: 1; }

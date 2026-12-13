@@ -4,32 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clean Water Research Initiative</title>
-<meta name="description" content="Research to expand access to safe water and to clean up contaminated water: a rapid water safety test, novel oil spill cleanup, and PFAS removal for oil spills, and metal-organic frameworks for TFA removal.">
+<meta name="description" content="Research to expand access to safe water and to clean up contaminated water: a rapid water safety test and a novel, plant-based oil spill cleanup.">
 <meta name="theme-color" content="#eaf4f2">
 <link rel="icon" href="assets/brand/cwri-mark.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png?v=2">
 <meta property="og:title" content="Clean Water Research Initiative">
-<meta property="og:description" content="New solutions for water detection and treatment: a rapid water safety test, novel oil spill cleanup, and PFAS removal.">
+<meta property="og:description" content="New solutions for water detection and treatment: a rapid water safety test and a novel oil spill cleanup.">
 <meta property="og:image" content="https://clean-water-research-initiative.github.io/assets/brand/cwri-logo.png?v=2">
 <meta property="og:url" content="https://clean-water-research-initiative.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261213h">
+<link rel="stylesheet" href="styles.css?v=20261213i">
 </head>
 <body>
 <a class="skip" href="#research">Skip to the research</a>
 
 <header class="bar" id="top">
-  <a class="brand" href="#top" aria-label="Clean Water Research Initiative, back to top">
+  <a class="brand" href="#top" aria-label="Sanjay Srinivasan, Clean Water Research Initiative, back to top">
     <img class="brand-mark on-light" src="assets/brand/cwri-mark.svg?v=2" alt="" width="44" height="44"><img class="brand-mark on-dark" src="assets/brand/cwri-mark-on-dark.svg?v=2" alt="" width="44" height="44">
-    <span class="brand-name"><b>Clean Water</b><span>Research Initiative</span></span>
+    <span class="brand-name"><b>Sanjay Srinivasan</b><span>Clean Water Research Initiative</span></span>
   </a>
-  <nav class="bar-nav" aria-label="Primary">
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="primaryNav"><span class="menu-ico" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-txt">Menu</span></button>
+  <nav class="bar-nav" id="primaryNav" aria-label="Primary">
+    <a href="#serves" class="nav-m">Lab to tap</a>
     <a href="#mission">What we do</a>
     <a href="#projects">Projects</a>
     <a href="#impact">Impact</a>
     <a href="#research">Research</a>
+    <a href="#deepscope" class="nav-m nav-sub">Rapid Water Safety Test</a>
+    <a href="#hydrogels" class="nav-m nav-sub">Oil Spill Cleanup</a>
     <a href="#recognition">Recognition</a>
     <a href="#contact" class="bar-cta">Contact</a>
   </nav>
@@ -44,7 +48,6 @@
   <a href="#impact" data-depth="impact"><span class="dd" aria-hidden="true"></span><span class="dl">Impact</span></a>
   <a href="#deepscope" data-depth="deepscope"><span class="dd" aria-hidden="true"></span><span class="dl">Rapid Water Safety Test</span></a>
   <a href="#hydrogels" data-depth="hydrogels"><span class="dd" aria-hidden="true"></span><span class="dl">Oil Spill Cleanup</span></a>
-  <a href="#mof" data-depth="mof"><span class="dd" aria-hidden="true"></span><span class="dl">PFAS Removal</span></a>
   <a href="#recognition" data-depth="recognition"><span class="dd" aria-hidden="true"></span><span class="dl">Recognition</span></a>
   <a href="#contact" data-depth="contact"><span class="dd" aria-hidden="true"></span><span class="dl">Contact</span></a>
 </nav>
@@ -65,17 +68,13 @@
     </div>
     <div class="hero-drops" role="group" aria-label="Choose a project">
       <p class="drops-hint">Release a drop to follow it</p>
-      <button class="drop" data-target="deepscope" style="--x:40%;--y:2%;--d:0s">
+      <button class="drop" data-target="deepscope" style="--x:40%;--y:6%;--d:0s">
         <svg viewBox="0 0 60 80" aria-hidden="true"><path d="M30 3C30 3 5 36 5 52a25 25 0 0 0 50 0C55 36 30 3 30 3Z"/><ellipse cx="21" cy="50" rx="5" ry="9" class="glint"/></svg>
         <span class="drop-label"><b>Rapid Water Safety Test</b><span>Results in minutes, for 44¢</span></span>
       </button>
-      <button class="drop" data-target="hydrogels" style="--x:4%;--y:26%;--d:-1.4s">
+      <button class="drop" data-target="hydrogels" style="--x:6%;--y:44%;--d:-1.4s">
         <svg viewBox="0 0 60 80" aria-hidden="true"><path d="M30 3C30 3 5 36 5 52a25 25 0 0 0 50 0C55 36 30 3 30 3Z"/><ellipse cx="21" cy="50" rx="5" ry="9" class="glint"/></svg>
         <span class="drop-label"><b>Novel Oil Spill Cleanup</b><span>Plant-based and reusable</span></span>
-      </button>
-      <button class="drop" data-target="mof" style="--x:36%;--y:54%;--d:-2.6s">
-        <svg viewBox="0 0 60 80" aria-hidden="true"><path d="M30 3C30 3 5 36 5 52a25 25 0 0 0 50 0C55 36 30 3 30 3Z"/><ellipse cx="21" cy="50" rx="5" ry="9" class="glint"/></svg>
-        <span class="drop-label"><b>PFAS Removal</b><span>Capturing forever chemicals</span></span>
       </button>
     </div>
   </div>
@@ -88,7 +87,6 @@
         <li><img src="assets/logos/sjwp-color.svg" alt="Stockholm Junior Water Prize" class="lg-sjwp"></li>
         <li><img src="assets/logos/springer-nature.svg" alt="Springer Nature" class="lg-springer"></li>
         <li><img src="assets/logos/ymca-color.svg" alt="YMCA of Greater Seattle" class="lg-ymca"></li>
-        <li><img src="assets/logos/hach.svg" alt="Hach" class="lg-hach"></li>
         <li><img src="assets/logos/ajas.png" alt="American Junior Academy of Sciences" class="lg-ajas"></li>
         <li><img src="assets/logos/aaas.svg" alt="American Association for the Advancement of Science" class="lg-aaas"></li>
         <li><img src="assets/logos/csrsef.png" alt="Central Sound Regional Science and Engineering Fair" class="lg-csrsef"></li>
@@ -99,7 +97,6 @@
         <li><img src="assets/logos/sjwp-color.svg" alt="" data-alt="Stockholm Junior Water Prize" class="lg-sjwp"></li>
         <li><img src="assets/logos/springer-nature.svg" alt="" data-alt="Springer Nature" class="lg-springer"></li>
         <li><img src="assets/logos/ymca-color.svg" alt="" data-alt="YMCA of Greater Seattle" class="lg-ymca"></li>
-        <li><img src="assets/logos/hach.svg" alt="" data-alt="Hach" class="lg-hach"></li>
         <li><img src="assets/logos/ajas.png" alt="" data-alt="American Junior Academy of Sciences" class="lg-ajas"></li>
         <li><img src="assets/logos/aaas.svg" alt="" data-alt="American Association for the Advancement of Science" class="lg-aaas"></li>
         <li><img src="assets/logos/csrsef.png" alt="" data-alt="Central Sound Regional Science and Engineering Fair" class="lg-csrsef"></li>
@@ -148,14 +145,14 @@
   <div class="wrap mission-grid">
     <div class="mission-problem">
       <h2>Clean water is still out of reach for billions</h2>
-      <p class="mission-lead">The World Health Organization estimates that <b>1.7 billion people</b> drink water contaminated with feces, and waterborne disease kills more than <b>half a million people</b> every year <cite>WHO</cite>. The water itself is under pressure too: oil spills that cleanup barely touches, and "forever chemicals" that never break down.</p>
+      <p class="mission-lead">The World Health Organization estimates that <b>1.7 billion people</b> drink water contaminated with feces, and waterborne disease kills more than <b>half a million people</b> every year <cite>WHO</cite>. The water itself is under pressure too, from oil spills that today's cleanup methods barely touch.</p>
       <p class="mission-lead">The tools to protect water exist, but they are often too slow, too expensive, or too harmful to use where they are needed most. That is the gap this initiative works on.</p>
     </div>
     <div class="mission-do">
       <h3>What the initiative does</h3>
       <ul class="points">
         <li><b>Invents low-cost ways to test water</b>, so anyone can learn whether their water is safe <strong>in minutes, not days</strong>.</li>
-        <li><b>Develops cleaner ways to remove pollution</b>, from plant-based oil spill sorbents to materials that capture forever chemicals.</li>
+        <li><b>Develops cleaner ways to remove pollution</b>, such as plant-based gels that soak up spilled oil.</li>
         <li><b>Publishes open access</b>, so engineers, utilities, and researchers anywhere can read, use, and build on the work for free.</li>
         <li><b>Brings the evidence to decision-makers</b>, presenting results to the scientists, engineers, utilities, and policymakers who bring clean water to communities.</li>
       </ul>
@@ -169,7 +166,7 @@
     <div class="projects-top">
       <div class="section-head on-dark">
         <h2>Our projects</h2>
-        <p>Three projects, one goal: more people with water that is safe to drink, and less pollution in the water we share.</p>
+        <p>Two projects, one goal: more people with water that is safe to drink, and less pollution in the water we share.</p>
       </div>
       <div class="slide-ctrl">
         <button class="sc-btn" id="slidePrev" aria-label="Previous project"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg></button>
@@ -177,7 +174,7 @@
       </div>
     </div>
     <div class="slides" id="slides" role="region" aria-roledescription="carousel" aria-label="Projects">
-      <article class="slide-card" aria-roledescription="slide" aria-label="1 of 3: Rapid Water Safety Test">
+      <article class="slide-card" aria-roledescription="slide" aria-label="1 of 2: Rapid Water Safety Test">
         <div class="sc-art"><svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="240" fill="#0f5a73"/><circle cx="160" cy="120" r="88" fill="#05141f"/><circle cx="160" cy="120" r="78" fill="#ebe5d4"/><g fill="#4e3e60"><rect x="118" y="92" width="18" height="6" rx="3" transform="rotate(25 127 95)"/><rect x="170" y="80" width="16" height="6" rx="3" transform="rotate(-40 178 83)"/><rect x="186" y="134" width="18" height="6" rx="3" transform="rotate(70 195 137)"/><rect x="132" y="146" width="15" height="6" rx="3" transform="rotate(-15 140 149)"/><circle cx="150" cy="118" r="4"/><circle cx="158" cy="118" r="4"/><circle cx="166" cy="118" r="4"/></g><g fill="#a3927a" opacity=".55"><path d="M196 96l12 4-6 10-10-6z"/><path d="M110 128l10-2 2 10-12 2z"/></g><path d="M160 42v156M82 120h156" stroke="#0d2a38" stroke-opacity=".25"/><rect x="236" y="132" width="52" height="88" rx="9" fill="#0b2233" stroke="#7fd1dc" stroke-width="2"/><rect x="243" y="142" width="38" height="56" rx="3" fill="#f5b841"/><path d="M254 172l6 6 12-14" fill="none" stroke="#3a2600" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <div class="sc-body">
           <h3>Rapid Water Safety Test</h3>
@@ -187,7 +184,7 @@
           <a class="btn btn-amber btn-sm" href="#deepscope">Dive into the research</a>
         </div>
       </article>
-      <article class="slide-card" aria-roledescription="slide" aria-label="2 of 3: Novel Oil Spill Cleanup">
+      <article class="slide-card" aria-roledescription="slide" aria-label="2 of 2: Novel Oil Spill Cleanup">
         <div class="sc-art"><svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="240" fill="#0b3f59"/><g fill="none" stroke="#a7dbe2" stroke-opacity=".18" stroke-width="2"><path d="M0 40q40-10 80 0t80 0 80 0 80 0"/><path d="M0 80q40-10 80 0t80 0 80 0 80 0"/><path d="M0 200q40-10 80 0t80 0 80 0 80 0"/></g><path d="M86 106c10-34 70-44 104-30s70 10 62 48-40 58-96 50-80-36-70-68z" fill="#22160a"/><path d="M120 92c30-12 80-10 100 2" stroke="#fff" stroke-opacity=".18" stroke-width="6" fill="none" stroke-linecap="round"/><g stroke="#f5b841" stroke-width="2"><circle cx="128" cy="128" r="13" fill="#5a3d1c"/><circle cx="170" cy="112" r="13" fill="#4a3216"/><circle cx="210" cy="138" r="13" fill="#5a3d1c"/></g><g stroke="#fff" stroke-opacity=".7" stroke-width="1.5"><circle cx="70" cy="168" r="13" fill="#dff1ef"/><circle cx="262" cy="70" r="13" fill="#dff1ef"/></g></svg></div>
         <div class="sc-body">
           <h3>Novel Oil Spill Cleanup</h3>
@@ -197,21 +194,10 @@
           <a class="btn btn-amber btn-sm" href="#hydrogels">Dive into the research</a>
         </div>
       </article>
-      <article class="slide-card" aria-roledescription="slide" aria-label="3 of 3: PFAS Removal">
-        <div class="sc-art"><svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="240" fill="#08304a"/><g fill="none" stroke="#7fd1dc" stroke-width="2" stroke-opacity=".8"><path d="M100 60l30-17 30 17v35l-30 17-30-17z"/><path d="M160 60l30-17 30 17v35l-30 17-30-17z"/><path d="M130 112l30-17 30 17v35l-30 17-30-17z"/><path d="M70 112l30-17 30 17v35l-30 17-30-17z"/><path d="M190 112l30-17 30 17v35l-30 17-30-17z"/><path d="M100 164l30-17 30 17v35l-30 17-30-17z"/><path d="M160 164l30-17 30 17v35l-30 17-30-17z"/></g><g fill="#7fd1dc"><circle cx="130" cy="43" r="3.5"/><circle cx="190" cy="43" r="3.5"/><circle cx="160" cy="95" r="3.5"/><circle cx="100" cy="95" r="3.5"/><circle cx="220" cy="95" r="3.5"/><circle cx="130" cy="147" r="3.5"/><circle cx="190" cy="147" r="3.5"/><circle cx="160" cy="199" r="3.5"/></g><circle cx="160" cy="130" r="9" fill="#f5b841"/><g fill="#8fb3bd"><circle cx="40" cy="60" r="5"/><circle cx="280" cy="180" r="5"/><circle cx="270" cy="50" r="5"/><circle cx="46" cy="196" r="5"/></g></svg></div>
-        <div class="sc-body">
-          <h3>PFAS Removal</h3>
-          <p class="sc-sub">Pulling a forever chemical out of drinking water</p>
-          <p>TFA, an ultra-short-chain PFAS, essentially <strong>never breaks down</strong>, and treatment cannot remove it selectively. We are designing a porous crystal tuned to <strong>capture it and leave the rest of the water alone</strong>.</p>
-          <p class="sc-tags"><span class="tag tag-live"><span class="pulse" aria-hidden="true"></span>In progress</span></p>
-          <a class="btn btn-amber btn-sm" href="#mof">Dive into the research</a>
-        </div>
-      </article>
     </div>
     <div class="slide-dots" role="group" aria-label="Choose a project">
       <button aria-label="Rapid Water Safety Test" aria-current="true" data-i="0"></button>
       <button aria-label="Novel Oil Spill Cleanup" data-i="1"></button>
-      <button aria-label="PFAS Removal" data-i="2"></button>
     </div>
   </div>
 </section>
@@ -311,7 +297,7 @@
             <li><b>AI reads the image</b> trained on clean and contaminated water</li>
             <li><b>Get the answer</b> safe or unsafe, in minutes</li>
           </ol>
-          <p class="synthetic">An illustration of how the test works. Samples and results here are simulated, not data from the study.</p>
+          <p class="synthetic">This demo shows how the test works; the samples in it are examples. The accuracy and cost figures on this page come from <a href="https://doi.org/10.1007/s13201-026-02974-z" target="_blank" rel="noopener">the published paper in <i>Applied Water Science</i></a>.</p>
         </div>
       </div>
 
@@ -415,74 +401,6 @@
     </div>
   </article>
 
-  <!-- PFAS Removal -->
-  <article class="project p-mof" id="mof" data-section="mof">
-    <div class="wrap">
-      <header class="project-head">
-        <h3>PFAS Removal: capturing a forever chemical in drinking water</h3>
-        <p class="byline"><span class="tag tag-live"><span class="pulse" aria-hidden="true"></span>In progress</span><span>Funded by a Hach Water Equipment Grant</span></p>
-      </header>
-      <div class="story">
-        <div><h4>The problem</h4><p>Trifluoroacetate (TFA), an ultra-short-chain PFAS, is one of the most persistent pollutants in water. It <strong>essentially never breaks down</strong>, so it builds up over time, and it can harm people and ecosystems. <strong>Current treatment cannot remove it selectively.</strong></p></div>
-        <div><h4>Our approach</h4><p>We are designing a metal-organic framework (MOF): a crystal full of tiny, tunable pores. Computer simulations predict which framework grabs TFA while ignoring the other ions in water. The best candidate will then be made and tested in the lab.</p></div>
-        <div><h4>The goal</h4><p>A material treatment plants could use to <strong>pull TFA out specifically</strong>, without stripping everything else from the water, and a method others can apply to the next persistent pollutant.</p></div>
-      </div>
-      <div class="lab">
-        <div class="bench">
-          <div class="bench-stage">
-          <svg viewBox="0 0 760 360" class="bench-svg" aria-hidden="true">
-            <defs>
-              <linearGradient id="gBench" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e4a63"/><stop offset="1" stop-color="#133349"/></linearGradient>
-            </defs>
-            <rect x="0" y="282" width="760" height="18" fill="#2a5d78"/>
-            <rect x="0" y="300" width="760" height="60" fill="url(#gBench)"/>
-            <!-- workstation -->
-            <g class="inst" data-inst="compute">
-              <rect x="40" y="132" width="170" height="112" rx="6" fill="#0b2233" stroke="#7fd1dc" stroke-width="2"/>
-              <g class="screen-mol" stroke="#7fd1dc" stroke-width="1.6" fill="none"><path d="M80 200 l20 -12 l20 12 v22 l-20 12 l-20 -12 z"/><path d="M120 200 l20 -12 l20 12"/><path d="M160 200 v22"/><circle cx="100" cy="188" r="3" fill="#f5b841" stroke="none"/><circle cx="160" cy="222" r="3" fill="#f5b841" stroke="none"/></g>
-              <path d="M66 160h60M66 170h36" stroke="#3d8aa0" stroke-width="3" stroke-linecap="round"/>
-              <rect x="110" y="244" width="30" height="24" fill="#2a5d78"/><rect x="80" y="266" width="90" height="16" rx="3" fill="#2a5d78"/>
-            </g>
-            <!-- synthesis flask -->
-            <g class="inst" data-inst="synth">
-              <path d="M300 130 h28 v54 l40 82 a10 10 0 0 1 -9 16 h-90 a10 10 0 0 1 -9 -16 l40 -82 z" fill="#e8f4f3" fill-opacity=".14" stroke="#cfe9ec" stroke-width="2"/>
-              <path d="M271 248 l18 -38 h50 l18 38 a10 10 0 0 1 -9 16 h-68 a10 10 0 0 1 -9 -16 z" fill="#5fb3c2" fill-opacity=".55"/>
-              <g fill="#f5b841"><circle cx="304" cy="244" r="3"/><circle cx="322" cy="236" r="2.4"/><circle cx="314" cy="252" r="2"/></g>
-              <rect x="290" y="282" width="76" height="6" fill="#0b2233"/>
-            </g>
-            <!-- shaker -->
-            <g class="inst" data-inst="adsorb">
-              <rect x="430" y="228" width="140" height="54" rx="6" fill="#0b2233" stroke="#7fd1dc" stroke-width="2"/>
-              <circle cx="456" cy="256" r="8" fill="none" stroke="#7fd1dc" stroke-width="2"/><path d="M490 250h60M490 262h40" stroke="#3d8aa0" stroke-width="3" stroke-linecap="round"/>
-              <g class="vials"><rect x="448" y="176" width="20" height="52" rx="3" fill="#cfe9ec" fill-opacity=".2" stroke="#cfe9ec" stroke-width="1.6"/><rect x="478" y="176" width="20" height="52" rx="3" fill="#cfe9ec" fill-opacity=".2" stroke="#cfe9ec" stroke-width="1.6"/><rect x="508" y="176" width="20" height="52" rx="3" fill="#cfe9ec" fill-opacity=".2" stroke="#cfe9ec" stroke-width="1.6"/><rect x="538" y="176" width="20" height="52" rx="3" fill="#cfe9ec" fill-opacity=".2" stroke="#cfe9ec" stroke-width="1.6"/><rect x="450" y="200" width="16" height="26" fill="#5fb3c2" opacity=".6"/><rect x="480" y="204" width="16" height="22" fill="#5fb3c2" opacity=".6"/><rect x="510" y="198" width="16" height="28" fill="#5fb3c2" opacity=".6"/><rect x="540" y="206" width="16" height="20" fill="#5fb3c2" opacity=".6"/></g>
-            </g>
-            <!-- colorimeter -->
-            <g class="inst" data-inst="measure">
-              <rect x="618" y="190" width="110" height="92" rx="10" fill="#0b2233" stroke="#f5b841" stroke-width="2"/>
-              <rect x="632" y="204" width="82" height="30" rx="3" fill="#123a4f"/>
-              <text x="673" y="225" text-anchor="middle" class="lcd">0.00</text>
-              <circle cx="648" cy="258" r="9" fill="none" stroke="#7fd1dc" stroke-width="2"/><rect x="668" y="250" width="44" height="6" rx="3" fill="#3d8aa0"/><rect x="668" y="262" width="30" height="6" rx="3" fill="#3d8aa0"/>
-            </g>
-          </svg>
-          <div class="inst-hits">
-            <button class="inst-btn" data-inst="compute" style="--ix:2%;--iy:34%;--iw:28%;--ih:46%"><span>1 · Predict</span></button>
-            <button class="inst-btn" data-inst="synth" style="--ix:34%;--iy:34%;--iw:16%;--ih:48%"><span>2 · Synthesize</span></button>
-            <button class="inst-btn" data-inst="adsorb" style="--ix:56%;--iy:46%;--iw:20%;--ih:36%"><span>3 · Adsorb</span></button>
-            <button class="inst-btn" data-inst="measure" style="--ix:80%;--iy:50%;--iw:17%;--ih:32%"><span>4 · Measure</span></button>
-          </div>
-          </div>
-          <div class="inst-panel" id="instPanel" aria-live="polite">
-            <h4 id="ipTitle">Walk the bench</h4>
-            <p id="ipBody">The experiment runs left to right, from computer simulation to the measurement that proves it works. Select an instrument to see each step.</p>
-          </div>
-        </div>
-
-      </div>
-      <ul class="credits">
-        <li><span class="credit-k">Funded by</span> the Hach Water Equipment Grant ($4,500), for lab equipment including a multiparameter colorimeter</li>
-      </ul>
-    </div>
-  </article>
 </section>
 
 <!-- RECOGNITION -->
@@ -496,7 +414,6 @@
       <button aria-pressed="true" data-f="all">All</button>
       <button aria-pressed="false" data-f="deepscope">Rapid Water Safety Test</button>
       <button aria-pressed="false" data-f="hydrogels">Oil Spill Cleanup</button>
-      <button aria-pressed="false" data-f="mof">PFAS Removal</button>
     </div>
     <div class="ledger" id="ledger">
       <h3 class="ledger-group">Awards &amp; review</h3>
@@ -513,7 +430,6 @@
       <h3 class="ledger-group">Funding</h3>
       <ul>
         <li data-p="hydrogels"><span class="lg-org"><img src="assets/logos/ymca.svg" alt="" class="lg-mark mono">YMCA of Greater Seattle Earth Service Corps</span><span class="lg-what">Research grant</span><span class="lg-yr">2026</span><span class="lg-p">Oil Spill Cleanup</span></li>
-        <li data-p="mof"><span class="lg-org"><img src="assets/logos/hach.svg" alt="" class="lg-mark lg-chip">Hach</span><span class="lg-what">Water Equipment Grant, $4,500</span><span class="lg-yr">2026</span><span class="lg-p">PFAS Removal</span></li>
       </ul>
       <h3 class="ledger-group">Presenting</h3>
       <ul>
@@ -530,12 +446,12 @@
     <h2>Work on clean water with us</h2>
     <p>Engineers, utilities, researchers, and policymakers: questions, data requests, and collaborations are welcome.</p>
     <p class="close-mail"><a href="mailto:s.srin2010@gmail.com">s.srin2010@gmail.com</a> <button class="copy" id="copyMail" type="button">Copy</button></p>
-    <figure class="founder"><img src="assets/founder.jpg?v=20261213h" alt="Sanjay Srinivasan" width="120" height="120" loading="lazy"><figcaption>Founded and led by<b>Sanjay Srinivasan</b></figcaption></figure>
+    <figure class="founder"><img src="assets/founder.jpg?v=20261213i" alt="Sanjay Srinivasan" width="120" height="120" loading="lazy"><figcaption><b>Sanjay Srinivasan</b></figcaption></figure>
     <img class="close-logo" src="assets/brand/cwri-logo-on-dark.png?v=2" alt="Clean Water Research Initiative" width="460" height="103" loading="lazy">
-    <p class="fine">© 2026 Clean Water Research Initiative. The water samples and animations on this page are illustrations; figures are from the cited papers.</p>
+    <p class="fine">© 2026 Clean Water Research Initiative. All data and figures on this page come from Sanjay Srinivasan's research: the <a href="https://doi.org/10.1007/s13201-026-02974-z" target="_blank" rel="noopener">Rapid Water Safety Test paper</a> (<i>Applied Water Science</i>, 2026) and the <a href="https://doi.org/10.26434/chemrxiv.15007105/v1" target="_blank" rel="noopener">Novel Oil Spill Cleanup preprint</a> (ChemRxiv, 2026). The interactive demos show how each method works.</p>
   </div>
 </footer>
 
-<script src="js/main.js?v=20261213h" type="module"></script>
+<script src="js/main.js?v=20261213i" type="module"></script>
 </body>
 </html>

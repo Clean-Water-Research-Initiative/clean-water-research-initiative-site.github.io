@@ -1,13 +1,29 @@
-import { initHero } from './hero.js?v=20261213h';
-import { initCalc } from './calc.js?v=20261213h';
-import { initScope } from './scope.js?v=20261213h';
-import { initLab } from './lab.js?v=20261213h';
+import { initHero } from './hero.js?v=20261213i';
+import { initCalc } from './calc.js?v=20261213i';
+import { initScope } from './scope.js?v=20261213i';
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.documentElement.classList.add('js');
 
 const safe = (fn) => { try { fn({ reduced }); } catch (err) { console.error(err); } };
-[initHero, initCalc, initSlides, initGelShow, initScope, initLab, initChrome, initPipe, initLedger, initClose, initRipples, initReveal].forEach(safe);
+[initHero, initCalc, initSlides, initGelShow, initScope, initMenu, initChrome, initPipe, initLedger, initClose, initRipples, initReveal].forEach(safe);
+
+// phone menu
+function initMenu() {
+  const btn = document.getElementById('menuBtn');
+  const nav = document.getElementById('primaryNav');
+  const bar = document.querySelector('.bar');
+  if (!btn || !nav) return;
+  const set = (open) => {
+    btn.setAttribute('aria-expanded', String(open));
+    bar.classList.toggle('menu-open', open);
+  };
+  btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && bar.classList.contains('menu-open')) { set(false); btn.focus(); } });
+  document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.bar')) set(false); });
+  window.matchMedia('(min-width: 821px)').addEventListener('change', (m) => { if (m.matches) set(false); });
+}
 
 // top bar + depth gauge
 function initChrome() {
@@ -98,7 +114,7 @@ function initPipe() {
   const NODES = [
     ['Advance the science', 'Open-access, peer-reviewed studies with full methods and statistics, so anyone can test, reproduce, and build on the results for free.'],
     ['Give engineers validated tools', 'Performance measured against recognized benchmarks such as UNICEF’s Target Product Profile, and materials characterized across real oil viscosities.'],
-    ['Lower the cost of protection', 'Screening that returns results in minutes for under a dollar, and treatment candidates for contaminants that resist conventional removal.'],
+    ['Lower the cost of protection', 'Screening that returns results in minutes for under a dollar, and oil spill cleanup made from low-cost plant materials.'],
     ['Put numbers behind decisions', 'Cost and efficacy evidence to weigh: $0.44 per test against $20 to $50, and about $44.85 in raw materials per metric ton of oil against $12,500 for mechanical recovery.'],
     ['Clean water where it has been out of reach', 'The point of all of it. Testing that fits in a phone and cleanup made from plants are built for places that cannot afford the standard tools.'],
   ];

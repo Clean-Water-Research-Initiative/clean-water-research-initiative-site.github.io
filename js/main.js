@@ -1,14 +1,13 @@
 import { initHero } from './hero.js';
 import { initCalc } from './calc.js';
 import { initScope } from './scope.js';
-import { initSpill } from './spill.js';
 import { initLab } from './lab.js';
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.documentElement.classList.add('js');
 
 const safe = (fn) => { try { fn({ reduced }); } catch (err) { console.error(err); } };
-[initHero, initCalc, initSlides, initScope, initSpill, initLab, initChrome, initPipe, initLedger, initClose, initRipples, initReveal].forEach(safe);
+[initHero, initCalc, initSlides, initGelShow, initScope, initLab, initChrome, initPipe, initLedger, initClose, initRipples, initReveal].forEach(safe);
 
 // top bar + depth gauge
 function initChrome() {
@@ -36,6 +35,28 @@ function initChrome() {
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   document.querySelectorAll('[data-section]').forEach((s) => io.observe(s));
+}
+
+// oil spill cleanup: four-step looping animation
+function initGelShow({ reduced }) {
+  const box = document.getElementById('gelShow');
+  if (!box) return;
+  const steps = box.querySelectorAll('.gel-steps li');
+  let i = 0, timer = 0, visible = false;
+  const show = (k) => {
+    i = k;
+    box.dataset.step = String(k);
+    steps.forEach((s, j) => { s.classList.toggle('run', j === k); s.classList.toggle('done', j < k); });
+  };
+  const tick = () => { show((i + 1) % 4); };
+  const play = () => { clearInterval(timer); if (!reduced && visible) timer = setInterval(tick, 2400); };
+  steps.forEach((s, k) => {
+    s.tabIndex = 0;
+    s.addEventListener('click', () => { show(k); play(); });
+    s.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(k); play(); } });
+  });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) play(); else clearInterval(timer); }, { threshold: 0.3 }).observe(box);
+  show(reduced ? 3 : 0);
 }
 
 // project slides

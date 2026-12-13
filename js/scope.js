@@ -8,6 +8,12 @@ function rng(seed) {
   };
 }
 
+const INFO = [
+  { name: 'Sample A', src: 'Municipal tap', type: 'Drinking water', tint: '#bfe3ec' },
+  { name: 'Sample B', src: 'Lake, shoreline', type: 'Surface water', tint: '#a9cfa4' },
+  { name: 'Sample C', src: 'Creek, after rain', type: 'Stormwater runoff', tint: '#c2a873' },
+  { name: 'Sample D', src: 'Stormwater pond', type: 'Stormwater', tint: '#8f7b4e' },
+];
 const SLIDES = [
   { seed: 11, debris: 26, rods: 0, cocci: 4, clusters: 0, focus: 58, tint: '#e9e4d6' },
   { seed: 23, debris: 80, rods: 5, cocci: 10, clusters: 0, focus: 66, tint: '#e6e0cd' },
@@ -96,13 +102,18 @@ export function initScope({ reduced }) {
     screen.className = 'phone-screen';
     verdict.hidden = true; verdict.className = 'ps-result';
     steps.forEach((s) => s.classList.remove('run', 'done'));
-    status.textContent = msg || 'Pick a sample, then run the test';
+    status.textContent = msg || 'Ready. Press Run the test.';
+    const inf = INFO[cur];
+    document.getElementById('psName').textContent = inf.name;
+    document.getElementById('psSrc').textContent = inf.src;
+    document.getElementById('psType').textContent = inf.type;
+    screen.style.setProperty('--tint', inf.tint);
     canvas.style.filter = '';
   }
   function choose(i) {
     cur = i;
     slides.forEach((s, k) => s.setAttribute('aria-checked', String(k === i)));
-    draw(); reset('Sample ready. Run the test.');
+    draw(); reset(`${INFO[i].name} loaded. Press Run the test.`);
   }
   slides.forEach((s, i) => {
     s.addEventListener('click', () => choose(i));
@@ -142,13 +153,13 @@ export function initScope({ reduced }) {
     const cfg = SLIDES[cur];
     const unsafe = cfg.rods + cfg.clusters * 26 > 40;
     verdict.innerHTML = unsafe
-      ? `${WARN}<strong>Unsafe</strong><span>Signs of fecal contamination. Do not drink.</span><em>Result in minutes · about $0.44 · simulated</em>`
-      : `${OK}<strong>Safe</strong><span>No signs of contamination.</span><em>Result in minutes · about $0.44 · simulated</em>`;
+      ? `${WARN}<strong>Unsafe</strong><span>Signs of fecal contamination. Do not drink.</span><em>${INFO[cur].name} · ${INFO[cur].src}<br>Result in minutes · about $0.44 · simulated</em>`
+      : `${OK}<strong>Safe</strong><span>No signs of contamination.</span><em>${INFO[cur].name} · ${INFO[cur].src}<br>Result in minutes · about $0.44 · simulated</em>`;
     verdict.classList.add(unsafe ? 'unsafe' : 'safe');
     verdict.hidden = false;
     screen.classList.add('is-done');
     status.textContent = unsafe ? 'Result: unsafe to drink' : 'Result: safe to drink';
-    running = false; runBtn.disabled = false; runBtn.textContent = 'Run it again';
+    running = false; runBtn.disabled = false; runBtn.querySelector('span').textContent = 'Run it again';
   });
 
   draw();

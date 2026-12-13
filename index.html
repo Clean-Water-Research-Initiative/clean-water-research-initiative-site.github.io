@@ -33,13 +33,13 @@
 <nav class="depth" aria-label="Section depth gauge">
   <span class="depth-line" aria-hidden="true"><span class="depth-fill"></span></span>
   <a href="#surface" data-depth="surface"><span class="dd" aria-hidden="true"></span><span class="dl">Surface</span></a>
+  <a href="#serves" data-depth="serves"><span class="dd" aria-hidden="true"></span><span class="dl">Lab to tap</span></a>
   <a href="#mission" data-depth="mission"><span class="dd" aria-hidden="true"></span><span class="dl">What we do</span></a>
   <a href="#projects" data-depth="projects"><span class="dd" aria-hidden="true"></span><span class="dl">Projects</span></a>
   <a href="#impact" data-depth="impact"><span class="dd" aria-hidden="true"></span><span class="dl">Impact</span></a>
   <a href="#deepscope" data-depth="deepscope"><span class="dd" aria-hidden="true"></span><span class="dl">Rapid Water Safety Test</span></a>
   <a href="#hydrogels" data-depth="hydrogels"><span class="dd" aria-hidden="true"></span><span class="dl">Oil Spill Cleanup</span></a>
   <a href="#mof" data-depth="mof"><span class="dd" aria-hidden="true"></span><span class="dl">PFAS Removal</span></a>
-  <a href="#serves" data-depth="serves"><span class="dd" aria-hidden="true"></span><span class="dl">Who it serves</span></a>
   <a href="#recognition" data-depth="recognition"><span class="dd" aria-hidden="true"></span><span class="dl">Recognition</span></a>
   <a href="#contact" data-depth="contact"><span class="dd" aria-hidden="true"></span><span class="dl">Contact</span></a>
 </nav>
@@ -51,8 +51,8 @@
   <div class="hero-inner">
     <div class="hero-copy">
       <h1>Safe water.<br>Every drop.</h1>
-      <p class="lede">The <strong>Clean Water Research Initiative</strong> expands access to safe, clean water and cleans up the water we have already polluted.</p>
-      <p class="sub">We invent faster, cheaper ways to test water and new materials to clean it, then put the results in the hands of the engineers, utilities, and policymakers who bring clean water to communities.</p>
+      <p class="lede">The <strong>Clean Water Research Initiative</strong> invents new solutions for water detection and treatment, so every community can know its water is safe and clean up the water we have already polluted.</p>
+      <p class="sub">We publish our work openly and put it in the hands of the engineers, utilities, and policymakers who bring clean water to communities.</p>
       <div class="hero-actions">
         <a class="btn btn-solid" href="#projects">See our projects</a>
         <a class="btn btn-line" href="#mission">What we do</a>
@@ -74,15 +74,9 @@
       </button>
     </div>
   </div>
-  <div class="soundings">
-    <p><span class="num">More than 2 billion people</span> do not have access to safe drinking water <cite>United Nations</cite></p>
-  </div>
-</section>
-
-<!-- RECOGNIZED BY -->
-<section class="marquee" aria-label="Recognized by">
-  <div class="wrap marquee-inner">
-    <h2 class="marquee-title">Recognized by</h2>
+  <div class="marquee marquee-hero" aria-label="Recognized by">
+    <div class="wrap marquee-inner">
+    <p class="marquee-title">Recognized by</p>
     <div class="marquee-view">
       <ul class="marquee-track">
         <li><img src="assets/logos/isef-white.png" alt="Regeneron International Science and Engineering Fair" class="lg-isef"></li>
@@ -98,6 +92,39 @@
       </ul>
     </div>
     <a class="marquee-more" href="#recognition">All awards and funders</a>
+  </div>
+  </div>
+  <div class="soundings">
+    <p><span class="num">More than 2 billion people</span> do not have access to safe drinking water <cite>United Nations</cite></p>
+  </div>
+</section>
+
+<!-- WHO IT SERVES -->
+<section class="impact" id="serves" data-section="serves">
+  <div class="wrap">
+    <div class="section-head on-dark">
+      <h2>From the lab to the tap</h2>
+      <p>Research only matters once it reaches a glass of water. Everything we publish is built to be picked up by the people who get it there.</p>
+    </div>
+    <div class="pipe" id="pipe">
+      <svg class="pipe-svg" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M50 60 H 950" stroke="#123a4f" stroke-width="30" stroke-linecap="round"/>
+        <path d="M50 60 H 950" stroke="#1c5470" stroke-width="22" stroke-linecap="round"/>
+        <path id="pipeFlow" d="M50 60 H 950" stroke="#5fb3c2" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 16" class="pipe-flow"/>
+      </svg>
+      <span class="pipe-drop" id="pipeDrop" aria-hidden="true"></span>
+      <div class="pipe-nodes" role="tablist" aria-label="Who the research serves">
+        <button role="tab" aria-selected="true" data-node="0" style="--px:5%"><span>Science</span></button>
+        <button role="tab" aria-selected="false" data-node="1" style="--px:27.5%"><span>Engineers</span></button>
+        <button role="tab" aria-selected="false" data-node="2" style="--px:50%"><span>Utilities</span></button>
+        <button role="tab" aria-selected="false" data-node="3" style="--px:72.5%"><span>Policymakers</span></button>
+        <button role="tab" aria-selected="false" data-node="4" style="--px:95%"><span>Communities</span></button>
+      </div>
+    </div>
+    <div class="pipe-panel" id="pipePanel" role="tabpanel" aria-live="polite">
+      <h3 id="ppTitle">Advance the science</h3>
+      <p id="ppBody">Open-access, peer-reviewed studies with full methods and statistics, so anyone can test, reproduce, and build on the results for free.</p>
+    </div>
   </div>
 </section>
 
@@ -253,21 +280,22 @@
                 <span class="ps-scan" aria-hidden="true"></span>
                 <span class="ps-flash" aria-hidden="true"></span>
               </div>
-              <p class="ps-status" id="psStatus" aria-live="polite">Pick a sample, then run the test</p>
+              <div class="ps-sample" id="psSample"><b id="psName">Sample A</b><span id="psSrc">Municipal tap</span><span class="ps-chip" id="psType">Drinking water</span></div>
+              <p class="ps-status" id="psStatus" aria-live="polite">Ready. Press Run the test.</p>
               <div class="ps-result" id="scopeVerdict" hidden aria-live="polite"></div>
             </div>
           </div>
+          <button class="run-btn" id="classify"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><span>Run the test</span></button>
         </div>
 
         <div class="rapid-side">
-          <p class="tray-title">2. Run the test</p>
+          <p class="tray-title">2. Press Run the test and watch</p>
           <ol class="steps" id="scopePipe">
             <li><b>Place a drop</b> of the sample on a slide</li>
             <li><b>Photograph it</b> through a low-cost microscope with a phone</li>
             <li><b>AI reads the image</b> trained on clean and contaminated water</li>
             <li><b>Get the answer</b> safe or unsafe, in minutes</li>
           </ol>
-          <button class="btn btn-amber" id="classify">Run the test</button>
           <p class="synthetic">An illustration of how the test works. Samples and results here are simulated, not data from the study.</p>
         </div>
       </div>
@@ -318,44 +346,41 @@
       </div>
       <a class="oa" href="https://doi.org/10.26434/chemrxiv.15007105/v1" target="_blank" rel="noopener"><svg class="oa-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="11" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 7.6-1.7"/><circle cx="12" cy="16" r="1.6"/></svg><span class="oa-text"><b>Open access preprint.</b> Spill responders, engineers, and researchers can read the full study for free on ChemRxiv.</span><span class="oa-go">Read the preprint <svg class="ext" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 11 5M6 5h5v5"/></svg></span><span class="sr">(opens doi.org)</span></a>
 
-      <h4 class="try">Try it on a spill</h4>
-      <div class="spill">
-        <div class="spill-stage">
-          <canvas id="spillCanvas" aria-label="Ocean surface with an oil slick. Click or tap the water to deploy a hydrogel." role="img"></canvas>
-          <p class="spill-hint" id="spillHint">Click the water to drop a gel into the spill</p>
-        </div>
-        <div class="spill-controls">
-          <fieldset class="seg" id="gelSeg">
-            <legend>Choose a gel</legend>
-            <label><input type="radio" name="gel" value="guar" checked><span>Guar gum<small>from guar beans</small></span></label>
-            <label><input type="radio" name="gel" value="pectin"><span>Pectin<small>from citrus</small></span></label>
-            <label><input type="radio" name="gel" value="agarose"><span>Agarose<small>from seaweed</small></span></label>
-          </fieldset>
-          <fieldset class="seg" id="oilSeg">
-            <legend>Choose an oil</legend>
-            <label><input type="radio" name="oil" value="castor" checked><span>Thick<small>castor oil</small></span></label>
-            <label><input type="radio" name="oil" value="soybean"><span>Medium<small>soybean oil</small></span></label>
-            <label><input type="radio" name="oil" value="mineral"><span>Thin<small>mineral oil</small></span></label>
-          </fieldset>
-          <dl class="spill-read">
-            <div><dt>Oil soaked up, × own weight</dt><dd class="mono" id="srUptake">2.88×</dd></div>
-            <div><dt>Water soaked up</dt><dd id="srWater">Almost none</dd></div>
-            <div><dt>Gels deployed</dt><dd class="mono" id="srBeads">0</dd></div>
-            <div><dt>Spill cleaned (simulated)</dt><dd class="mono" id="srRecovered">0%</dd></div>
-          </dl>
-          <div class="spill-btns">
-            <button class="btn btn-amber btn-sm" id="deployRing">Deploy 12 gels</button>
-            <button class="btn btn-line-light btn-sm" id="compress">Squeeze out the oil</button>
-            <button class="btn btn-ghost btn-sm" id="spillReset">Reset</button>
-          </div>
-          <p class="synthetic">How much each gel soaks up comes from the lab measurements. The spill itself is an illustration.</p>
-        </div>
+      <h4 class="try">How it works</h4>
+      <div class="gelshow" id="gelShow">
+        <svg viewBox="0 0 640 300" class="gel-svg" role="img" aria-label="Animation: a plant-based gel is dropped into oily water, soaks up the oil but not the water, is squeezed to recover the oil, and is reused.">
+          <defs>
+            <linearGradient id="gWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c9bb0"/><stop offset="1" stop-color="#145f78"/></linearGradient>
+            <linearGradient id="gOilJar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3a16"/><stop offset="1" stop-color="#2a1a0b"/></linearGradient>
+          </defs>
+          <!-- tank -->
+          <rect x="30" y="118" width="300" height="160" rx="14" fill="url(#gWater)"/>
+          <path d="M30 126 q30 -6 60 0 t60 0 t60 0 t60 0 t60 0" fill="none" stroke="#a7dbe2" stroke-opacity=".5" stroke-width="2" class="gs-wave"/>
+          <rect class="gs-oil" x="30" y="118" width="300" height="30" rx="6" fill="#2a1a0b"/>
+          <rect x="30" y="118" width="300" height="160" rx="14" fill="none" stroke="#cfe9ec" stroke-opacity=".6" stroke-width="2.5"/>
+          <!-- press + jar -->
+          <rect class="gs-press" x="440" y="30" width="150" height="16" rx="5" fill="#7fd1dc"/>
+          <rect x="508" y="0" width="14" height="34" fill="#7fd1dc" class="gs-press"/>
+          <rect x="440" y="168" width="150" height="10" rx="4" fill="#7fd1dc" opacity=".6"/>
+          <rect x="455" y="196" width="120" height="82" rx="10" fill="none" stroke="#cfe9ec" stroke-opacity=".6" stroke-width="2.5"/>
+          <rect class="gs-jar" x="458" y="199" width="114" height="76" rx="8" fill="url(#gOilJar)"/>
+          <g class="gs-drips" fill="#3a2410"><path d="M495 180c0 0-5 7-5 10a5 5 0 0 0 10 0c0-3-5-10-5-10z"/><path d="M515 180c0 0-5 7-5 10a5 5 0 0 0 10 0c0-3-5-10-5-10z"/><path d="M535 180c0 0-5 7-5 10a5 5 0 0 0 10 0c0-3-5-10-5-10z"/></g>
+          <text class="gs-label" x="30" y="106">Oil slick on water</text>
+          <text class="gs-label" x="515" y="298" text-anchor="middle">Recovered oil</text>
+          <!-- gel -->
+          <g class="gs-gel"><rect class="gs-gel-body" x="-36" y="-36" width="72" height="72" rx="18"/><ellipse cx="-12" cy="-14" rx="9" ry="6" fill="#fff" opacity=".55"/></g>
+        </svg>
+        <ol class="gel-steps" id="gelSteps">
+          <li><b>Drop the gel in</b> a plant-based gel lands on the oily water</li>
+          <li><b>It soaks up the oil</b> and repels the water underneath</li>
+          <li><b>Squeeze out the oil</b> to recover it instead of losing it</li>
+          <li><b>Use it again</b> on the next part of the spill</li>
+        </ol>
       </div>
-
 
       <details class="more">
         <summary>For researchers: methods and measurements</summary>
-        <div class="more-body two">
+        <div class="more-body">
           <div>
             <ol class="funnel" id="funnel">
               <li><span class="fn-n mono">10</span><span><b>systems designed</b> PDMS-coated polysaccharide models (MMFF94, UFF)</span></li>
@@ -363,10 +388,6 @@
               <li><span class="fn-n mono">3</span><span><b>synthesized</b> pectin (Ca²⁺), guar gum (sodium tetrahydroxyborate), agarose (citric acid), dip-coated with PDMS</span></li>
               <li><span class="fn-n mono">225</span><span><b>samples tested</b> 75 per hydrogel across mineral (35 cP), soybean (50 cP), and castor (650 cP) oil; Scheirer-Ray-Hare and Dunn's post hoc with Bonferroni correction</span></li>
             </ol>
-          </div>
-          <div>
-            <figure class="chart" id="gelChart" aria-label="Mean oil absorption by hydrogel and oil type, grams per gram, with standard error."></figure>
-            <p class="chart-note">Mean oil uptake in g/g with standard error. Water uptake: 0.027 to 0.079 g/g. Absorption correlated with viscosity (R² = 0.57).</p>
           </div>
         </div>
       </details>
@@ -447,35 +468,6 @@
       </ul>
     </div>
   </article>
-</section>
-
-<!-- WHO IT SERVES -->
-<section class="impact" id="serves" data-section="serves">
-  <div class="wrap">
-    <div class="section-head on-dark">
-      <h2>From the lab to the tap</h2>
-      <p>Research only matters once it reaches a glass of water. Everything we publish is built to be picked up by the people who get it there.</p>
-    </div>
-    <div class="pipe" id="pipe">
-      <svg class="pipe-svg" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M50 60 H 950" stroke="#123a4f" stroke-width="30" stroke-linecap="round"/>
-        <path d="M50 60 H 950" stroke="#1c5470" stroke-width="22" stroke-linecap="round"/>
-        <path id="pipeFlow" d="M50 60 H 950" stroke="#5fb3c2" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 16" class="pipe-flow"/>
-      </svg>
-      <span class="pipe-drop" id="pipeDrop" aria-hidden="true"></span>
-      <div class="pipe-nodes" role="tablist" aria-label="Who the research serves">
-        <button role="tab" aria-selected="true" data-node="0" style="--px:5%"><span>Science</span></button>
-        <button role="tab" aria-selected="false" data-node="1" style="--px:27.5%"><span>Engineers</span></button>
-        <button role="tab" aria-selected="false" data-node="2" style="--px:50%"><span>Utilities</span></button>
-        <button role="tab" aria-selected="false" data-node="3" style="--px:72.5%"><span>Policymakers</span></button>
-        <button role="tab" aria-selected="false" data-node="4" style="--px:95%"><span>Communities</span></button>
-      </div>
-    </div>
-    <div class="pipe-panel" id="pipePanel" role="tabpanel" aria-live="polite">
-      <h3 id="ppTitle">Advance the science</h3>
-      <p id="ppBody">Open-access, peer-reviewed studies with full methods and statistics, so anyone can test, reproduce, and build on the results for free.</p>
-    </div>
-  </div>
 </section>
 
 <!-- RECOGNITION -->

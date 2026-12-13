@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean Water Research Initiative</title>
+<meta name="description" content="Research to expand access to safe water and to clean up contaminated water: rapid AI water-safety testing, plant-based hydrogels for oil spills, and metal-organic frameworks for TFA removal.">
+<meta name="theme-color" content="#eaf4f2">
+<link rel="icon" href="assets/drop.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#research">Skip to the research</a>
+
+<header class="bar" id="top">
+  <a class="brand" href="#top" aria-label="Clean Water Research Initiative, back to top">
+    <svg class="brand-mark" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 1C12 1 2 13.5 2 20.5a10 10 0 0 0 20 0C22 13.5 12 1 12 1Z"/><path class="brand-wave" d="M5.5 21.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/></svg>
+    <span>Clean Water <b>Research Initiative</b></span>
+  </a>
+  <nav class="bar-nav" aria-label="Primary">
+    <a href="#impact">Impact</a>
+    <a href="#research">Our work</a>
+    <a href="#serves">Who it serves</a>
+    <a href="#recognition">Recognition</a>
+    <a href="#contact" class="bar-cta">Contact</a>
+  </nav>
+</header>
+
+<nav class="depth" aria-label="Section depth gauge">
+  <span class="depth-line" aria-hidden="true"><span class="depth-fill"></span></span>
+  <a href="#surface" data-depth="surface"><span class="dd" aria-hidden="true"></span><span class="dl">Surface</span></a>
+  <a href="#impact" data-depth="impact"><span class="dd" aria-hidden="true"></span><span class="dl">Impact</span></a>
+  <a href="#deepscope" data-depth="deepscope"><span class="dd" aria-hidden="true"></span><span class="dl">DeepScope</span></a>
+  <a href="#hydrogels" data-depth="hydrogels"><span class="dd" aria-hidden="true"></span><span class="dl">Hydrogels</span></a>
+  <a href="#mof" data-depth="mof"><span class="dd" aria-hidden="true"></span><span class="dl">MOFs &amp; TFA</span></a>
+  <a href="#serves" data-depth="serves"><span class="dd" aria-hidden="true"></span><span class="dl">Who it serves</span></a>
+  <a href="#recognition" data-depth="recognition"><span class="dd" aria-hidden="true"></span><span class="dl">Recognition</span></a>
+  <a href="#contact" data-depth="contact"><span class="dd" aria-hidden="true"></span><span class="dl">Contact</span></a>
+</nav>
+
+<main>
+<!-- SURFACE -->
+<section class="hero" id="surface" data-section="surface">
+  <canvas class="hero-water" id="heroWater" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <h1>Clean Water<br>Research Initiative</h1>
+      <p class="lede">An initiative to expand access to safe, clean water and to clean up water that has already been polluted.</p>
+      <p class="sub">We invent faster, cheaper ways to test water and new materials to clean it, then put the results in the hands of the engineers, utilities, and policymakers who bring clean water to communities.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#research">Explore our work</a>
+        <a class="btn btn-line" href="#impact">See the impact</a>
+      </div>
+    </div>
+    <div class="hero-drops" role="group" aria-label="Choose a project">
+      <p class="drops-hint">Release a drop to follow it</p>
+      <button class="drop" data-target="deepscope" style="--x:2%;--y:16%;--d:0s">
+        <svg viewBox="0 0 60 80" aria-hidden="true"><path d="M30 3C30 3 5 36 5 52a25 25 0 0 0 50 0C55 36 30 3 30 3Z"/><ellipse cx="21" cy="50" rx="5" ry="9" class="glint"/></svg>
+        <span class="drop-label"><b>DeepScope</b><span>A 44¢ water safety test</span></span>
+      </button>
+      <button class="drop" data-target="hydrogels" style="--x:30%;--y:46%;--d:-1.4s">
+        <svg viewBox="0 0 60 80" aria-hidden="true"><path d="M30 3C30 3 5 36 5 52a25 25 0 0 0 50 0C55 36 30 3 30 3Z"/><ellipse cx="21" cy="50" rx="5" ry="9" class="glint"/></svg>
+        <span class="drop-label"><b>Hydrogels</b><span>Plant-based oil spill cleanup</span></span>
+      </button>
+      <button class="drop" data-target="mof" style="--x:56%;--y:6%;--d:-2.6s">
+        <svg viewBox="0 0 60 80" aria-hidden="true"><path d="M30 3C30 3 5 36 5 52a25 25 0 0 0 50 0C55 36 30 3 30 3Z"/><ellipse cx="21" cy="50" rx="5" ry="9" class="glint"/></svg>
+        <span class="drop-label"><b>MOFs</b><span>Removing forever chemicals</span></span>
+      </button>
+    </div>
+  </div>
+  <div class="soundings">
+    <p><span class="num">1.7 billion</span> people drank water contaminated with feces in 2022 <cite>WHO</cite></p>
+    <p><span class="num">2–6%</span> of oil is recovered by booms and skimmers in large marine spills <cite>Etkin &amp; Nedwed, 2021</cite></p>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact-calc" id="impact" data-section="impact">
+  <div class="wrap">
+    <div class="section-head on-dark">
+      <h2>What the same budget can do</h2>
+      <p>Clean water is limited less by science than by cost. Pick a budget and see how much further it goes with the initiative's work.</p>
+    </div>
+    <div class="calc">
+      <div class="calc-tabs" role="tablist" aria-label="Choose what to fund">
+        <button role="tab" aria-selected="true" aria-controls="calcPanel" id="tabTest" data-mode="test">Testing drinking water</button>
+        <button role="tab" aria-selected="false" aria-controls="calcPanel" id="tabSpill" data-mode="spill">Cleaning up an oil spill</button>
+      </div>
+      <div class="calc-budget">
+        <label for="budget">Budget</label>
+        <output id="budgetOut" class="calc-money" for="budget">$1,000</output>
+        <input type="range" id="budget" min="0" max="6" step="1" value="2" aria-valuetext="$1,000">
+        <div class="calc-ticks" aria-hidden="true"><span>$100</span><span>$500</span><span>$1k</span><span>$5k</span><span>$10k</span><span>$50k</span><span>$100k</span></div>
+      </div>
+      <div class="calc-panel" id="calcPanel" role="tabpanel" aria-live="polite">
+        <div class="calc-row">
+          <div class="calc-head"><span class="calc-name" id="cLabelA">Standard lab tests</span><span class="calc-n" id="cNumA">20–50</span><span class="calc-unit" id="cUnitA">tests, results in 1–3 days</span></div>
+          <div class="calc-drops" id="cDropsA" aria-hidden="true"></div>
+        </div>
+        <div class="calc-row hot">
+          <div class="calc-head"><span class="calc-name" id="cLabelB">DeepScope tests</span><span class="calc-n" id="cNumB">2,272</span><span class="calc-unit" id="cUnitB">tests, results in minutes</span></div>
+          <div class="calc-drops" id="cDropsB" aria-hidden="true"></div>
+        </div>
+        <p class="calc-key"><span class="calc-key-drop" aria-hidden="true"></span><span id="cKey">Each drop is 10 tests.</span></p>
+        <p class="calc-note" id="cNote">Standard coliform tests cost $20 to $50 each. DeepScope's estimated cost is $0.44 per test.</p>
+      </div>
+    </div>
+    <p class="calc-why" id="calcWhy">At $0.44 a test, a community can check its water every week instead of once a year, and catch contamination before people get sick.</p>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="research" id="research">
+  <div class="wrap">
+    <div class="section-head on-dark">
+      <h2>Our work</h2>
+      <p>Three projects, one goal: more people with water that is safe to drink, and less pollution in the water we share.</p>
+    </div>
+    <ol class="research-index">
+      <li><a href="#deepscope"><b>DeepScope</b><span>A water safety test in minutes, for 44 cents</span><em>Published</em></a></li>
+      <li><a href="#hydrogels"><b>Plant-based hydrogels</b><span>Soaking up oil spills with reusable, non-toxic gels</span><em>Preprint</em></a></li>
+      <li><a href="#mof"><b>Metal-organic frameworks</b><span>Pulling a forever chemical out of drinking water</span><em>In progress</em></a></li>
+    </ol>
+  </div>
+
+  <!-- DeepScope -->
+  <article class="project p-deepscope" id="deepscope" data-section="deepscope">
+    <div class="wrap">
+      <header class="project-head">
+        <h3>DeepScope: a water test that answers in minutes, not days</h3>
+        <p class="byline"><span class="tag tag-pub">Peer-reviewed</span><span>Published in <i>Applied Water Science</i>, Springer Nature, 2026</span></p>
+        <p class="lead">DeepScope is a new kind of water safety test. Put a drop of water under a low-cost microscope, take a photo with a phone, and an AI model tells you whether it is safe to drink. No lab, no waiting days for bacteria to grow, and about <b>44 cents</b> a test.</p>
+        <a class="btn btn-solid btn-sm" href="https://doi.org/10.1007/s13201-026-02974-z" target="_blank" rel="noopener">Read the paper <svg class="ext" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 11 5M6 5h5v5"/></svg><span class="sr">(opens doi.org)</span></a>
+      </header>
+
+      <div class="scope-lab">
+        <div class="slide-tray" role="radiogroup" aria-label="Sample slides">
+          <p class="tray-title">Try it: pick a water sample</p>
+          <button class="slide" role="radio" aria-checked="true" data-slide="0"><span class="slide-glass"><span class="slide-smear"></span></span><span class="slide-txt"><b>Sample A</b>Municipal tap</span></button>
+          <button class="slide" role="radio" aria-checked="false" data-slide="1"><span class="slide-glass"><span class="slide-smear"></span></span><span class="slide-txt"><b>Sample B</b>Lake, shoreline</span></button>
+          <button class="slide" role="radio" aria-checked="false" data-slide="2"><span class="slide-glass"><span class="slide-smear"></span></span><span class="slide-txt"><b>Sample C</b>Creek, after rain</span></button>
+          <button class="slide" role="radio" aria-checked="false" data-slide="3"><span class="slide-glass"><span class="slide-smear"></span></span><span class="slide-txt"><b>Sample D</b>Stormwater pond</span></button>
+          <p class="synthetic">Illustrative slides drawn for this page. Not images from the study.</p>
+        </div>
+
+        <div class="scope">
+          <div class="eyepiece">
+            <canvas id="scopeCanvas" width="560" height="560" aria-label="Microscope field of view. Drag to move the stage." role="img"></canvas>
+            <div class="reticle" aria-hidden="true"></div>
+            <div class="scope-verdict" id="scopeVerdict" hidden></div>
+          </div>
+          <div class="scope-controls">
+            <label class="knob">
+              <span>Fine focus</span>
+              <input type="range" id="focus" min="0" max="100" value="22" aria-describedby="focusHint">
+              <span class="knob-read" id="focusHint">Out of focus</span>
+            </label>
+            <p class="mag">1000× · drag the field to move the stage</p>
+          </div>
+        </div>
+
+        <div class="scope-side">
+          <div class="pipeline" id="scopePipe">
+            <p class="pipe-title">How it works</p>
+            <ol>
+              <li data-step="0"><b>Snap</b> a phone photo of the sample through the microscope</li>
+              <li data-step="1"><b>Analyze</b> an AI model trained on contaminated and clean water reads the image</li>
+              <li data-step="2"><b>Answer</b> safe or unsafe, in minutes, online or offline</li>
+            </ol>
+            <button class="btn btn-amber" id="classify">Classify this slide</button>
+            <p class="synthetic">Simulated on this page by counting the drawn shapes. The real model runs in the DeepScope apps.</p>
+          </div>
+          <div class="tileswap">
+            <p class="pipe-title">Learning from very little data</p>
+            <p>We started with only 297 images. A new technique called tile-swap shuffles pieces of each image so the AI sees thousands of new examples, turning 297 images into about 30,000.</p>
+            <button class="btn btn-line-light" id="swap">Swap tiles</button>
+            <p class="swap-count"><span id="swapN">0</span> new training examples from this view</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-body">
+        <div class="pb-col">
+          <h4>Why it matters</h4>
+          <p>About 1.7 billion people drink water contaminated with feces, and waterborne diseases kill more than 500,000 people every year. Today's tests have to grow bacteria in a lab for one to three days and cost $20 to $50 each, so in many places water is barely tested at all.</p>
+          <p>DeepScope runs on a phone and a low-cost microscope. That puts regular testing within reach of schools, clinics, small utilities, and communities that could never afford it.</p>
+        </div>
+        <div class="pb-col">
+          <h4>Time to a result</h4>
+          <div class="race" id="race">
+            <div class="race-row"><span class="race-name">Lab test</span><span class="race-track"><span class="race-bar" id="raceSlow"></span></span><span class="race-read mono" id="raceSlowR">24–72 h</span></div>
+            <div class="race-row"><span class="race-name">DeepScope</span><span class="race-track"><span class="race-bar fast" id="raceFast"></span></span><span class="race-read mono" id="raceFastR">&lt; 20 min</span></div>
+            <button class="btn btn-line-light btn-sm" id="raceGo">Start both tests</button>
+          </div>
+          <div class="cost">
+            <div><span class="cost-n mono">$20–50</span><span>per lab test</span></div>
+            <div class="cost-arrow" aria-hidden="true"></div>
+            <div><span class="cost-n mono amber">$0.44</span><span>per DeepScope test</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="results">
+        <h4>Tested on real water</h4>
+        <p class="results-intro">We tested water from 14 sources around Sammamish, Washington, from household taps to lakes and streams, none of which the AI had seen before.</p>
+        <div class="rt" id="resultsTable" role="table" aria-label="DeepScope field test results">
+          <div class="rt-row rt-headrow" role="row">
+            <span role="columnheader">Test</span><span role="columnheader">Correct overall</span><span role="columnheader">Unsafe water caught</span><span role="columnheader">Unsafe water missed, against UNICEF's 10% limit</span>
+          </div>
+          <div class="rt-row" role="row">
+            <span role="rowheader" class="rt-name">160 real field samples</span>
+            <span role="cell" class="rt-v" data-k="Correct overall">96.88%</span>
+            <span role="cell" class="rt-v" data-k="Unsafe water caught">98.61%</span>
+            <span role="cell" class="rt-fn" data-k="Unsafe water missed"><span class="fn-track"><span class="fn-bar" style="--v:1.39"></span></span><span class="mono">1.39%</span></span>
+          </div>
+          <div class="rt-row" role="row">
+            <span role="rowheader" class="rt-name">100,000-image stress test</span>
+            <span role="cell" class="rt-v" data-k="Correct overall">92.79%</span>
+            <span role="cell" class="rt-v" data-k="Unsafe water caught">94.48%</span>
+            <span role="cell" class="rt-fn" data-k="Unsafe water missed"><span class="fn-track"><span class="fn-bar" style="--v:5.52"></span></span><span class="mono">5.52%</span></span>
+          </div>
+          <p class="rt-ceiling"><span>UNICEF limit, 10%</span></p>
+        </div>
+        <p class="impact-line">DeepScope meets UNICEF's ideal standard for this kind of water test, and gets an answer more than 98% faster than a lab.</p>
+        <details class="deep">
+          <summary>For researchers: how DeepScope was built</summary>
+          <div class="deep-body">
+            <p>Water samples were imaged at 1000× magnification, with labels confirmed by color-change coliform tests. Four convolutional neural networks (ResNet-18 and ResNet-50, each with and without dropout) were trained by transfer learning; ResNet-50 with dropout performed best, with 94.67% precision on the 160 field acquisitions. The stress test fixed precision at 90% across 100,000 augmented images (recall 94.48% ±0.11%, accuracy 92.79% ±0.08%). The model runs as a Flask web service and as native Android and iOS apps, including offline.</p>
+            <p>Tile-swap augmentation divides each image into a 4×4 grid and swaps random tile pairs, preserving bacterial morphology inside each tile while generating trillions of possible arrangements.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </article>
+
+  <!-- Hydrogels -->
+  <article class="project p-hydrogels" id="hydrogels" data-section="hydrogels">
+    <div class="wrap">
+      <header class="project-head">
+        <h3>Plant-based sponges that clean up oil spills</h3>
+        <p class="byline"><span class="tag tag-pre">Preprint</span> ChemRxiv, 2026</p>
+        <p class="lead">When oil spills at sea, today's cleanup recovers only <b>2 to 6%</b> of it. We designed gels made from plants (guar beans, citrus pectin, and seaweed agarose) and coated them with a non-toxic silicone. They soak up as much as <b>nearly three times their weight</b> in oil, repel water, and can be squeezed out and used again.</p>
+        <a class="btn btn-solid btn-sm" href="https://doi.org/10.26434/chemrxiv.15007105/v1" target="_blank" rel="noopener">Read the preprint <svg class="ext" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 11 5M6 5h5v5"/></svg><span class="sr">(opens doi.org)</span></a>
+      </header>
+
+      <div class="spill">
+        <div class="spill-stage">
+          <canvas id="spillCanvas" aria-label="Ocean surface with an oil slick. Click or tap the water to deploy a hydrogel." role="img"></canvas>
+          <p class="spill-hint" id="spillHint">Click the water to drop a gel into the spill</p>
+        </div>
+        <div class="spill-controls">
+          <fieldset class="seg" id="gelSeg">
+            <legend>Choose a gel</legend>
+            <label><input type="radio" name="gel" value="guar" checked><span>Guar gum<small>from guar beans</small></span></label>
+            <label><input type="radio" name="gel" value="pectin"><span>Pectin<small>from citrus</small></span></label>
+            <label><input type="radio" name="gel" value="agarose"><span>Agarose<small>from seaweed</small></span></label>
+          </fieldset>
+          <fieldset class="seg" id="oilSeg">
+            <legend>Choose an oil</legend>
+            <label><input type="radio" name="oil" value="castor" checked><span>Thick<small>castor oil</small></span></label>
+            <label><input type="radio" name="oil" value="soybean"><span>Medium<small>soybean oil</small></span></label>
+            <label><input type="radio" name="oil" value="mineral"><span>Thin<small>mineral oil</small></span></label>
+          </fieldset>
+          <dl class="spill-read">
+            <div><dt>Oil soaked up, × own weight</dt><dd class="mono" id="srUptake">2.88×</dd></div>
+            <div><dt>Water soaked up</dt><dd id="srWater">Almost none</dd></div>
+            <div><dt>Gels deployed</dt><dd class="mono" id="srBeads">0</dd></div>
+            <div><dt>Spill cleaned (simulated)</dt><dd class="mono" id="srRecovered">0%</dd></div>
+          </dl>
+          <div class="spill-btns">
+            <button class="btn btn-amber btn-sm" id="deployRing">Deploy 12 gels</button>
+            <button class="btn btn-line-light btn-sm" id="compress">Squeeze out the oil</button>
+            <button class="btn btn-ghost btn-sm" id="spillReset">Reset</button>
+          </div>
+          <p class="synthetic">How much each gel soaks up comes from the lab measurements. The spill itself is an illustration.</p>
+        </div>
+      </div>
+
+      <div class="project-body">
+        <div class="pb-col">
+          <h4>Why it matters</h4>
+          <p>More than 4.6 billion liters of oil spill into the oceans every year. The Deepwater Horizon spill alone cost about $14 billion to clean up, and oil was still in the marshes eight years later. Existing oil-absorbing gels rely on synthetic plastics and toxic coatings, which trade one pollutant for another.</p>
+          <p>These gels are made from abundant, renewable plants, including food waste like citrus peels, and break down into harmless byproducts. They work best on thick oil, which is exactly what crude becomes as it weathers at sea.</p>
+        </div>
+        <div class="pb-col">
+          <h4>Cost to clean up a ton of oil</h4>
+          <div class="cost">
+            <div><span class="cost-n mono">$12,500</span><span>booms and skimmers</span></div>
+            <div class="cost-arrow" aria-hidden="true"></div>
+            <div><span class="cost-n mono amber">≈ $45</span><span>in raw materials for guar gum gels</span></div>
+          </div>
+          <p class="chart-note">Raw-material estimate from the study. It excludes containment booms, which vary by site, and assumes each gel is used once; reuse lowers it further.</p>
+        </div>
+      </div>
+
+      <details class="deep">
+        <summary>For researchers: methods and measurements</summary>
+        <div class="deep-body two">
+          <div>
+            <ol class="funnel" id="funnel">
+              <li><span class="fn-n mono">10</span><span><b>systems designed</b> PDMS-coated polysaccharide models (MMFF94, UFF)</span></li>
+              <li><span class="fn-n mono">10</span><span><b>screened</b> molecular docking in AutoDock Vina, binding energies by DFT in ORCA</span></li>
+              <li><span class="fn-n mono">3</span><span><b>synthesized</b> pectin (Ca²⁺), guar gum (sodium tetrahydroxyborate), agarose (citric acid), dip-coated with PDMS</span></li>
+              <li><span class="fn-n mono">225</span><span><b>samples tested</b> 75 per hydrogel across mineral (35 cP), soybean (50 cP), and castor (650 cP) oil; Scheirer-Ray-Hare and Dunn's post hoc with Bonferroni correction</span></li>
+            </ol>
+          </div>
+          <div>
+            <figure class="chart" id="gelChart" aria-label="Mean oil absorption by hydrogel and oil type, grams per gram, with standard error."></figure>
+            <p class="chart-note">Mean oil uptake in g/g with standard error. Water uptake: 0.027 to 0.079 g/g. Absorption correlated with viscosity (R² = 0.57).</p>
+          </div>
+        </div>
+      </details>
+
+      <ul class="credits">
+        <li><span class="credit-k">Funded by</span> a research grant from the YMCA of Greater Seattle Earth Service Corps</li>
+        <li><span class="credit-k">Presenting at</span> the AAAS 2027 Annual Meeting, as an American Junior Academy of Sciences delegate</li>
+        <li><span class="credit-k">Recognized by</span> Regeneron ISEF (4th Place Grand Award) and the Stockholm Junior Water Prize (National Runner-Up)</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- MOF -->
+  <article class="project p-mof" id="mof" data-section="mof">
+    <div class="wrap">
+      <header class="project-head">
+        <h3>Pulling a forever chemical out of drinking water</h3>
+        <p class="byline"><span class="tag tag-live"><span class="pulse" aria-hidden="true"></span>In progress</span> Funded by a Hach Water Equipment Grant</p>
+        <p class="lead">Trifluoroacetate (TFA) is one of the most persistent chemicals in water: once it is there, it essentially never breaks down, and it can harm people and ecosystems. Current treatment cannot remove it selectively. We are designing a <b>metal-organic framework</b>, a crystal riddled with tiny pores that can be tuned to grab one specific molecule, to pull TFA out and leave the rest of the water alone.</p>
+      </header>
+
+      <div class="lab">
+        <div class="bench">
+          <svg viewBox="0 0 760 360" class="bench-svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="gBench" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e4a63"/><stop offset="1" stop-color="#133349"/></linearGradient>
+            </defs>
+            <rect x="0" y="282" width="760" height="18" fill="#2a5d78"/>
+            <rect x="0" y="300" width="760" height="60" fill="url(#gBench)"/>
+            <!-- workstation -->
+            <g class="inst" data-inst="compute">
+              <rect x="40" y="132" width="170" height="112" rx="6" fill="#0b2233" stroke="#7fd1dc" stroke-width="2"/>
+              <g class="screen-mol" stroke="#7fd1dc" stroke-width="1.6" fill="none"><path d="M80 200 l20 -12 l20 12 v22 l-20 12 l-20 -12 z"/><path d="M120 200 l20 -12 l20 12"/><path d="M160 200 v22"/><circle cx="100" cy="188" r="3" fill="#f5b841" stroke="none"/><circle cx="160" cy="222" r="3" fill="#f5b841" stroke="none"/></g>
+              <path d="M66 160h60M66 170h36" stroke="#3d8aa0" stroke-width="3" stroke-linecap="round"/>
+              <rect x="110" y="244" width="30" height="24" fill="#2a5d78"/><rect x="80" y="266" width="90" height="16" rx="3" fill="#2a5d78"/>
+            </g>
+            <!-- synthesis flask -->
+            <g class="inst" data-inst="synth">
+              <path d="M300 130 h28 v54 l40 82 a10 10 0 0 1 -9 16 h-90 a10 10 0 0 1 -9 -16 l40 -82 z" fill="#e8f4f3" fill-opacity=".14" stroke="#cfe9ec" stroke-width="2"/>
+              <path d="M271 248 l18 -38 h50 l18 38 a10 10 0 0 1 -9 16 h-68 a10 10 0 0 1 -9 -16 z" fill="#5fb3c2" fill-opacity=".55"/>
+              <g fill="#f5b841"><circle cx="304" cy="244" r="3"/><circle cx="322" cy="236" r="2.4"/><circle cx="314" cy="252" r="2"/></g>
+              <rect x="290" y="282" width="76" height="6" fill="#0b2233"/>
+            </g>
+            <!-- shaker -->
+            <g class="inst" data-inst="adsorb">
+              <rect x="430" y="228" width="140" height="54" rx="6" fill="#0b2233" stroke="#7fd1dc" stroke-width="2"/>
+              <circle cx="456" cy="256" r="8" fill="none" stroke="#7fd1dc" stroke-width="2"/><path d="M490 250h60M490 262h40" stroke="#3d8aa0" stroke-width="3" stroke-linecap="round"/>
+              <g class="vials"><rect x="448" y="176" width="20" height="52" rx="3" fill="#cfe9ec" fill-opacity=".2" stroke="#cfe9ec" stroke-width="1.6"/><rect x="478" y="176" width="20" height="52" rx="3" fill="#cfe9ec" fill-opacity=".2" stroke="#cfe9ec" stroke-width="1.6"/><rect x="508" y="176" width="20" height="52" rx="3" fill="#cfe9ec" fill-opacity=".2" stroke="#cfe9ec" stroke-width="1.6"/><rect x="538" y="176" width="20" height="52" rx="3" fill="#cfe9ec" fill-opacity=".2" stroke="#cfe9ec" stroke-width="1.6"/><rect x="450" y="200" width="16" height="26" fill="#5fb3c2" opacity=".6"/><rect x="480" y="204" width="16" height="22" fill="#5fb3c2" opacity=".6"/><rect x="510" y="198" width="16" height="28" fill="#5fb3c2" opacity=".6"/><rect x="540" y="206" width="16" height="20" fill="#5fb3c2" opacity=".6"/></g>
+            </g>
+            <!-- colorimeter -->
+            <g class="inst" data-inst="measure">
+              <rect x="618" y="190" width="110" height="92" rx="10" fill="#0b2233" stroke="#f5b841" stroke-width="2"/>
+              <rect x="632" y="204" width="82" height="30" rx="3" fill="#123a4f"/>
+              <text x="673" y="225" text-anchor="middle" class="lcd">0.00</text>
+              <circle cx="648" cy="258" r="9" fill="none" stroke="#7fd1dc" stroke-width="2"/><rect x="668" y="250" width="44" height="6" rx="3" fill="#3d8aa0"/><rect x="668" y="262" width="30" height="6" rx="3" fill="#3d8aa0"/>
+            </g>
+          </svg>
+          <div class="inst-hits">
+            <button class="inst-btn" data-inst="compute" style="--ix:2%;--iy:34%;--iw:28%;--ih:46%"><span>1 · Predict</span></button>
+            <button class="inst-btn" data-inst="synth" style="--ix:34%;--iy:34%;--iw:16%;--ih:48%"><span>2 · Synthesize</span></button>
+            <button class="inst-btn" data-inst="adsorb" style="--ix:56%;--iy:46%;--iw:20%;--ih:36%"><span>3 · Adsorb</span></button>
+            <button class="inst-btn" data-inst="measure" style="--ix:80%;--iy:50%;--iw:17%;--ih:32%"><span>4 · Measure</span></button>
+          </div>
+          <div class="inst-panel" id="instPanel" aria-live="polite">
+            <h4 id="ipTitle">Walk the bench</h4>
+            <p id="ipBody">The experiment runs left to right, from computer simulation to the measurement that proves it works. Select an instrument to see each step.</p>
+          </div>
+        </div>
+
+        <div class="beaker-wrap">
+          <div class="beaker">
+            <canvas id="beakerCanvas" width="420" height="440" aria-label="Concept animation: ions moving in a beaker of water. TFA ions are amber." role="img"></canvas>
+          </div>
+          <div class="beaker-ui">
+            <ul class="legend">
+              <li><span class="sw sw-tfa"></span>TFA</li>
+              <li><span class="sw sw-ion"></span>Other dissolved ions</li>
+              <li><span class="sw sw-mof"></span>Framework</li>
+            </ul>
+            <dl class="spill-read two">
+              <div><dt>TFA captured</dt><dd class="mono amber" id="bTfa">0 / 14</dd></div>
+              <div><dt>Other ions captured</dt><dd class="mono" id="bIon">0 / 46</dd></div>
+            </dl>
+            <div class="spill-btns">
+              <button class="btn btn-amber btn-sm" id="addMof">Add the framework</button>
+              <button class="btn btn-ghost btn-sm" id="beakerReset">Reset</button>
+            </div>
+            <p class="synthetic">An animation of the goal: grab TFA, leave everything else. The experiment is in progress; there are no results yet.</p>
+          </div>
+        </div>
+      </div>
+
+      <ul class="credits">
+        <li><span class="credit-k">Funded by</span> the Hach Water Equipment Grant ($4,500), for lab equipment including a multiparameter colorimeter</li>
+      </ul>
+    </div>
+  </article>
+</section>
+
+<!-- WHO IT SERVES -->
+<section class="impact" id="serves" data-section="serves">
+  <div class="wrap">
+    <div class="section-head on-dark">
+      <h2>From the lab to the tap</h2>
+      <p>Research only matters once it reaches a glass of water. Everything we publish is built to be picked up by the people who get it there.</p>
+    </div>
+    <div class="pipe" id="pipe">
+      <svg class="pipe-svg" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M50 60 H 950" stroke="#123a4f" stroke-width="30" stroke-linecap="round"/>
+        <path d="M50 60 H 950" stroke="#1c5470" stroke-width="22" stroke-linecap="round"/>
+        <path id="pipeFlow" d="M50 60 H 950" stroke="#5fb3c2" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 16" class="pipe-flow"/>
+      </svg>
+      <span class="pipe-drop" id="pipeDrop" aria-hidden="true"></span>
+      <div class="pipe-nodes" role="tablist" aria-label="Who the research serves">
+        <button role="tab" aria-selected="true" data-node="0" style="--px:5%"><span>Science</span></button>
+        <button role="tab" aria-selected="false" data-node="1" style="--px:27.5%"><span>Engineers</span></button>
+        <button role="tab" aria-selected="false" data-node="2" style="--px:50%"><span>Utilities</span></button>
+        <button role="tab" aria-selected="false" data-node="3" style="--px:72.5%"><span>Policymakers</span></button>
+        <button role="tab" aria-selected="false" data-node="4" style="--px:95%"><span>Communities</span></button>
+      </div>
+    </div>
+    <div class="pipe-panel" id="pipePanel" role="tabpanel" aria-live="polite">
+      <h3 id="ppTitle">Advance the science</h3>
+      <p id="ppBody">Peer-reviewed methods with full statistics and reported uncertainty, so others can test, reproduce, and build on the results.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RECOGNITION -->
+<section class="recognition" id="recognition" data-section="recognition">
+  <div class="wrap">
+    <div class="section-head on-dark">
+      <h2>Recognized by</h2>
+      <p>The organizations that have reviewed, awarded, and funded this work.</p>
+    </div>
+    <div class="filter" role="group" aria-label="Filter by project">
+      <button aria-pressed="true" data-f="all">All</button>
+      <button aria-pressed="false" data-f="deepscope">DeepScope</button>
+      <button aria-pressed="false" data-f="hydrogels">Hydrogels</button>
+      <button aria-pressed="false" data-f="mof">MOFs &amp; TFA</button>
+    </div>
+    <div class="ledger" id="ledger">
+      <h3 class="ledger-group">Awards &amp; review</h3>
+      <ul>
+        <li data-p="hydrogels"><span class="lg-org">Regeneron International Science and Engineering Fair</span><span class="lg-what">4th Place Grand Award</span><span class="lg-yr">2026</span><span class="lg-p">Hydrogels</span></li>
+        <li data-p="deepscope"><span class="lg-org">Springer Nature · <i>Applied Water Science</i></span><span class="lg-what">Double-blind peer-reviewed publication</span><span class="lg-yr">2026</span><span class="lg-p">DeepScope</span></li>
+        <li data-p="hydrogels"><span class="lg-org">Stockholm Junior Water Prize</span><span class="lg-what">National Runner-Up</span><span class="lg-yr">2026</span><span class="lg-p">Hydrogels</span></li>
+        <li data-p="hydrogels deepscope"><span class="lg-org">Stockholm Junior Water Prize</span><span class="lg-what">National Finalist &amp; Washington State Winner</span><span class="lg-yr">2025 · 2026</span><span class="lg-p">DeepScope · Hydrogels</span></li>
+        <li data-p="hydrogels"><span class="lg-org">Central Sound Regional Science &amp; Engineering Fair</span><span class="lg-what">Grand Champion with Distinction, 1st of about 450 projects</span><span class="lg-yr">2026</span><span class="lg-p">Hydrogels</span></li>
+        <li data-p="hydrogels deepscope"><span class="lg-org">Washington State Science &amp; Engineering Fair</span><span class="lg-what">1st Place Award</span><span class="lg-yr">2025 · 2026</span><span class="lg-p">DeepScope · Hydrogels</span></li>
+        <li data-p="hydrogels"><span class="lg-org">American Junior Academy of Sciences</span><span class="lg-what">Selected delegate</span><span class="lg-yr">2027</span><span class="lg-p">Hydrogels</span></li>
+        <li data-p="deepscope"><span class="lg-org">Norman E. Borlaug Excellence in Sustainability Award</span><span class="lg-what">Award recipient</span><span class="lg-yr">2025</span><span class="lg-p">DeepScope</span></li>
+      </ul>
+      <h3 class="ledger-group">Funding</h3>
+      <ul>
+        <li data-p="hydrogels"><span class="lg-org">YMCA of Greater Seattle Earth Service Corps</span><span class="lg-what">Research grant</span><span class="lg-yr">2026</span><span class="lg-p">Hydrogels</span></li>
+        <li data-p="mof"><span class="lg-org">Hach</span><span class="lg-what">Water Equipment Grant, $4,500</span><span class="lg-yr">2026</span><span class="lg-p">MOFs &amp; TFA</span></li>
+      </ul>
+      <h3 class="ledger-group">Presenting</h3>
+      <ul>
+        <li data-p="hydrogels"><span class="lg-org">AAAS 2027 Annual Meeting</span><span class="lg-what">American Junior Academy of Sciences delegate presentation</span><span class="lg-yr">2027</span><span class="lg-p">Hydrogels</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="close" id="contact" data-section="contact">
+  <canvas class="close-water" id="closeWater" aria-hidden="true"></canvas>
+  <div class="wrap close-inner">
+    <h2>Work on clean water with us</h2>
+    <p>Engineers, utilities, researchers, and policymakers: questions, data requests, and collaborations are welcome.</p>
+    <p class="close-mail"><a href="mailto:s.srin2010@gmail.com">s.srin2010@gmail.com</a> <button class="copy" id="copyMail" type="button">Copy</button></p>
+    <p class="founder">Founded and led by <a href="https://sanjay-srin.github.io/">Sanjay Srinivasan</a>, Eastlake High School, Sammamish, Washington.</p>
+    <p class="fine">© 2026 Clean Water Research Initiative. Slides, slick, and beaker animations on this page are illustrations; figures are from the cited papers.</p>
+  </div>
+</footer>
+
+<script src="js/main.js" type="module"></script>
+</body>
+</html>

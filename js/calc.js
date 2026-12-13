@@ -4,12 +4,12 @@ const money = (n) => '$' + n.toLocaleString('en-US');
 const MODES = {
   test: {
     a: { label: 'Standard lab tests', unit: 'tests, results in 1 to 3 days' },
-    b: { label: 'DeepScope tests', unit: 'tests, results in minutes' },
+    b: { label: 'Rapid Water Safety Tests', unit: 'tests, results in minutes' },
     calc: (x) => ({ aMin: Math.floor(x / 50), aMax: Math.floor(x / 20), b: Math.floor(x / 0.44) }),
     units: [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000],
     noun: (u) => `Each drop is ${u === 1 ? 'one test' : u.toLocaleString('en-US') + ' tests'}.`,
     fmt: (n) => Math.floor(n).toLocaleString('en-US'),
-    note: 'Standard coliform tests cost $20 to $50 each. DeepScope’s estimated cost is $0.44 per test.',
+    note: 'Standard coliform tests cost $20 to $50 each. Our rapid test costs an estimated $0.44.',
     why: 'At 44 cents a test, a community can afford to test its water far more often, and catch contamination before people get sick.',
   },
   spill: {

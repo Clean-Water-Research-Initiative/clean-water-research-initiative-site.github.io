@@ -1,4 +1,4 @@
-// DeepScope microscope: slide tray, focus knob, draggable stage, tile-swap augmentation, simulated classify.
+// Rapid Water Safety Test demo: pick a sample, then watch drop, photo, AI read, and result.
 function rng(seed) {
   return function () {
     seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
@@ -76,179 +76,80 @@ function renderField(cfg) {
 export function initScope({ reduced }) {
   const canvas = document.getElementById('scopeCanvas');
   const ctx = canvas.getContext('2d');
-  const focus = document.getElementById('focus');
-  const focusRead = document.getElementById('focusHint');
+  const screen = document.getElementById('phoneScreen');
+  const status = document.getElementById('psStatus');
   const verdict = document.getElementById('scopeVerdict');
-  const classifyBtn = document.getElementById('classify');
-  const swapBtn = document.getElementById('swap');
-  const swapN = document.getElementById('swapN');
+  const runBtn = document.getElementById('classify');
   const steps = document.querySelectorAll('#scopePipe li');
   const slides = document.querySelectorAll('.slide');
   const fields = SLIDES.map(() => null);
-
-  let cur = 0, ox = (FIELD - VIEW) / 2, oy = (FIELD - VIEW) / 2;
-  let tiles = null, anim = null, variants = 0;
-  const snap = document.createElement('canvas'); snap.width = snap.height = VIEW;
-  const sctx = snap.getContext('2d');
-
+  let cur = 0, running = false, runId = 0;
+  const ox = (FIELD - VIEW) / 2, oy = (FIELD - VIEW) / 2;
   const field = () => (fields[cur] ||= renderField(SLIDES[cur]));
-  const blurAmount = () => Math.min(9, Math.abs(+focus.value - SLIDES[cur].focus) / 4.5);
 
-  function applyFocus() {
-    const b = blurAmount();
-    canvas.style.filter = b < 0.4 ? 'none' : `blur(${b.toFixed(2)}px)`;
-    focusRead.textContent = b < 0.9 ? 'Sharp' : b < 3 ? 'Almost sharp' : 'Out of focus';
-    focus.style.setProperty('--p', focus.value + '%');
-  }
-
-  function draw(now = 0) {
+  function draw() {
     ctx.clearRect(0, 0, VIEW, VIEW);
-    if (!tiles) {
-      const jx = reduced ? 0 : Math.sin(now * 0.0011) * 0.8, jy = reduced ? 0 : Math.cos(now * 0.0009) * 0.8;
-      ctx.drawImage(field(), ox + jx, oy + jy, VIEW, VIEW, 0, 0, VIEW, VIEW);
-      return;
-    }
-    const T = VIEW / 4;
-    let p = 1;
-    if (anim) { p = Math.min(1, (now - anim.t0) / 650); p = 1 - Math.pow(1 - p, 3); }
-    // draw non-moving tiles, then moving ones on top
-    const moving = new Map();
-    if (anim) for (const [a, b] of anim.pairs) { moving.set(a, b); moving.set(b, a); }
-    for (let i = 0; i < 16; i++) {
-      if (moving.has(i)) continue;
-      const src = tiles[i];
-      ctx.drawImage(snap, (src % 4) * T, Math.floor(src / 4) * T, T, T, (i % 4) * T, Math.floor(i / 4) * T, T, T);
-    }
-    for (const [i, from] of moving) {
-      // tile now at slot i came from slot `from`
-      const src = tiles[i];
-      const fx = (from % 4) * T, fy = Math.floor(from / 4) * T, tx = (i % 4) * T, ty = Math.floor(i / 4) * T;
-      ctx.drawImage(snap, (src % 4) * T, Math.floor(src / 4) * T, T, T, fx + (tx - fx) * p, fy + (ty - fy) * p, T, T);
-      ctx.strokeStyle = 'rgba(245,184,65,0.95)'; ctx.lineWidth = 3;
-      ctx.strokeRect(fx + (tx - fx) * p + 1.5, fy + (ty - fy) * p + 1.5, T - 3, T - 3);
-    }
-    ctx.strokeStyle = 'rgba(13,42,56,0.35)'; ctx.lineWidth = 1;
-    for (let k = 1; k < 4; k++) {
-      ctx.beginPath(); ctx.moveTo(k * T, 0); ctx.lineTo(k * T, VIEW); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(0, k * T); ctx.lineTo(VIEW, k * T); ctx.stroke();
-    }
-    if (anim && p >= 1) anim = null;
+    ctx.drawImage(field(), ox, oy, VIEW, VIEW, 0, 0, VIEW, VIEW);
   }
-
-  let visible = false;
-  function loop(now) { draw(now); if (visible) requestAnimationFrame(loop); }
-  let focused = false, touched = false;
-  new IntersectionObserver(([e]) => {
-    const was = visible; visible = e.isIntersecting;
-    if (visible && !was) requestAnimationFrame(loop);
-    if (visible && !focused) {
-      focused = true;
-      const from = +focus.value, to = SLIDES[cur].focus - 4, t0 = performance.now(), dur = reduced ? 1 : 1600;
-      const ease = (k) => 1 - Math.pow(1 - k, 3);
-      (function tick(now) {
-        const k = Math.min(1, (now - t0) / dur);
-        if (touched) return;
-        focus.value = Math.round(from + (to - from) * ease(k)); applyFocus();
-        if (k < 1 && !touched) requestAnimationFrame(tick);
-      })(t0);
-    }
-  }, { threshold: 0.35 }).observe(canvas);
-
-  function choose(i) {
-    touched = true;
-    cur = i; tiles = null; anim = null;
-    ox = (FIELD - VIEW) / 2; oy = (FIELD - VIEW) / 2;
-    slides.forEach((s, k) => s.setAttribute('aria-checked', String(k === i)));
-    verdict.hidden = true;
+  function reset(msg) {
+    runId++; running = false; runBtn.disabled = false;
+    screen.className = 'phone-screen';
+    verdict.hidden = true; verdict.className = 'ps-result';
     steps.forEach((s) => s.classList.remove('run', 'done'));
-    applyFocus(); draw();
+    status.textContent = msg || 'Pick a sample, then run the test';
+    canvas.style.filter = '';
+  }
+  function choose(i) {
+    cur = i;
+    slides.forEach((s, k) => s.setAttribute('aria-checked', String(k === i)));
+    draw(); reset('Sample ready. Run the test.');
   }
   slides.forEach((s, i) => {
     s.addEventListener('click', () => choose(i));
     s.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); const n = (i + 1) % slides.length; slides[n].focus(); choose(n); }
-      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); const n = (i + slides.length - 1) % slides.length; slides[n].focus(); choose(n); }
+      const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault(); const n = (i + d + slides.length) % slides.length; slides[n].focus(); choose(n);
     });
   });
-  focus.addEventListener('input', (e) => { if (e.isTrusted) touched = true; applyFocus(); });
 
-  // drag the stage
-  let drag = null;
-  canvas.addEventListener('pointerdown', (e) => {
-    canvas.setPointerCapture(e.pointerId);
-    const scale = VIEW / canvas.getBoundingClientRect().width;
-    drag = { x: e.clientX, y: e.clientY, ox, oy, scale };
-    if (tiles) { tiles = null; anim = null; }
-  });
-  canvas.addEventListener('pointermove', (e) => {
-    if (!drag) return;
-    ox = Math.max(0, Math.min(FIELD - VIEW, drag.ox - (e.clientX - drag.x) * drag.scale));
-    oy = Math.max(0, Math.min(FIELD - VIEW, drag.oy - (e.clientY - drag.y) * drag.scale));
-    if (!visible) draw();
-  });
-  const end = () => { drag = null; };
-  canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
+  const WARN = '<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 45 42H3Z"/><path d="M24 19v10M24 35.5v.5"/></svg>';
+  const OK = '<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="20"/><path d="m15 24.5 6.5 6.5L34 18"/></svg>';
 
-  swapBtn.addEventListener('click', () => {
-    if (!tiles) {
-      sctx.drawImage(field(), ox, oy, VIEW, VIEW, 0, 0, VIEW, VIEW);
-      tiles = [...Array(16).keys()];
-    }
-    const pairs = [];
-    const used = new Set();
-    const k = 2 + Math.floor(Math.random() * 3);
-    while (pairs.length < k) {
-      const a = Math.floor(Math.random() * 16), b = Math.floor(Math.random() * 16);
-      if (a === b || used.has(a) || used.has(b)) continue;
-      used.add(a); used.add(b); pairs.push([a, b]);
-      [tiles[a], tiles[b]] = [tiles[b], tiles[a]];
-    }
-    anim = { pairs, t0: performance.now() };
-    variants += 1; swapN.textContent = variants.toLocaleString();
-    if (reduced) { anim = null; draw(); }
-  });
-
-  classifyBtn.addEventListener('click', async () => {
-    classifyBtn.disabled = true; verdict.hidden = true;
-    steps.forEach((s) => s.classList.remove('run', 'done'));
+  runBtn.addEventListener('click', async () => {
+    if (running) return;
+    reset(); running = true; runBtn.disabled = true;
+    const id = runId;
     const wait = (ms) => new Promise((r) => setTimeout(r, reduced ? 0 : ms));
-    for (const s of steps) { s.classList.add('run'); await wait(520); s.classList.remove('run'); s.classList.add('done'); }
+    const alive = () => id === runId;
+    const step = async (k, cls, msg, ms) => {
+      if (!alive()) return false;
+      steps.forEach((s, j) => { s.classList.toggle('done', j < k); s.classList.toggle('run', j === k); });
+      screen.classList.add(cls); status.textContent = msg;
+      await wait(ms);
+      return alive();
+    };
+    draw();
+    if (!(await step(0, 'is-drop', 'Placing a drop on the slide…', 1100))) return;
+    canvas.style.filter = 'blur(10px)';
+    if (!(await step(1, 'is-photo', 'Focusing the microscope…', 80))) return;
+    canvas.style.filter = 'blur(0px)';
+    await wait(900); if (!alive()) return;
+    screen.classList.add('is-flash'); status.textContent = 'Photo taken';
+    await wait(450);
+    if (!(await step(2, 'is-scan', 'AI is reading the image…', 1500))) return;
+    steps.forEach((s) => { s.classList.remove('run'); s.classList.add('done'); });
     const cfg = SLIDES[cur];
+    const unsafe = cfg.rods + cfg.clusters * 26 > 40;
+    verdict.innerHTML = unsafe
+      ? `${WARN}<strong>Unsafe</strong><span>Signs of fecal contamination. Do not drink.</span><em>Result in minutes · about $0.44 · simulated</em>`
+      : `${OK}<strong>Safe</strong><span>No signs of contamination.</span><em>Result in minutes · about $0.44 · simulated</em>`;
+    verdict.classList.add(unsafe ? 'unsafe' : 'safe');
     verdict.hidden = false;
-    verdict.className = 'scope-verdict';
-    if (blurAmount() >= 3) {
-      verdict.textContent = 'Too blurry to read. Adjust the focus.';
-    } else if (cfg.rods + cfg.clusters * 26 > 40) {
-      verdict.classList.add('unsafe'); verdict.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5 18.5 17h-17Z"/><path d="M10 8v4M10 14.6v.1"/></svg><span>Unsafe to drink (simulated)</span>';
-    } else {
-      verdict.classList.add('safe'); verdict.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8"/><path d="m6.5 10.2 2.4 2.4 4.6-5"/></svg><span>Safe to drink (simulated)</span>';
-    }
-    classifyBtn.disabled = false;
+    screen.classList.add('is-done');
+    status.textContent = unsafe ? 'Result: unsafe to drink' : 'Result: safe to drink';
+    running = false; runBtn.disabled = false; runBtn.textContent = 'Run it again';
   });
 
-  applyFocus(); draw();
-
-  // race: incubation vs DeepScope
-  const go = document.getElementById('raceGo');
-  const slow = document.getElementById('raceSlow'), fast = document.getElementById('raceFast');
-  const slowR = document.getElementById('raceSlowR'), fastR = document.getElementById('raceFastR');
-  if (go) go.addEventListener('click', () => {
-    go.disabled = true;
-    const dur = reduced ? 1 : 4200, t0 = performance.now();
-    const fastShare = (20 / 60) / 48; // 20 minutes of a 48-hour incubation
-    function tick(now) {
-      const p = Math.min(1, (now - t0) / dur);
-      slow.style.width = (p * 100).toFixed(2) + '%';
-      const fp = Math.min(1, p / fastShare);
-      fast.style.width = `max(8px, ${(Math.min(p, fastShare) * 100).toFixed(2)}%)`;
-      fastR.textContent = fp >= 1 ? 'Done · < 20 min' : `${Math.round(fp * 20)} min`;
-      slowR.textContent = p >= 1 ? 'Done · 24–72 h' : `hour ${Math.floor(p * 48)}`;
-      if (p < 1) requestAnimationFrame(tick); else { go.disabled = false; go.textContent = 'Run again'; }
-    }
-    requestAnimationFrame(tick);
-  });
-
-  // false-negative gauge fill on view
-  const fn = document.getElementById('resultsTable');
-  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { fn.classList.add('in'); o.disconnect(); } }, { threshold: 0.4 }).observe(fn);
+  draw();
 }

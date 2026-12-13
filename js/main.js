@@ -164,6 +164,13 @@ function initRipples({ reduced }) {
   });
 }
 
+// results table bars fill when shown (inside the researcher panel)
+(() => {
+  const rt = document.getElementById('resultsTable');
+  if (!rt) return;
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { rt.classList.add('in'); o.disconnect(); } }).observe(rt);
+})();
+
 // gentle reveal of section heads; content stays visible without JS
 function initReveal({ reduced }) {
   if (reduced || !('IntersectionObserver' in window)) return;

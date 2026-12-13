@@ -551,8 +551,10 @@ input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 
 .copy { border: 1px solid var(--line-d); background: none; padding: 6px 14px; border-radius: 999px; font-size: .85rem; font-weight: 600; color: var(--foam-2); transition: all .25s; }
 .copy:hover { color: var(--foam); border-color: var(--foam-3); }
 .copy.ok { background: var(--amber); color: var(--amber-ink); border-color: var(--amber); }
-.founder { margin-top: var(--s5) !important; font-size: .98rem !important; }
-.founder a { color: var(--foam); }
+.founder { display: flex; align-items: center; gap: 20px; margin: var(--s5) 0 0; }
+.founder img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--amber), 0 16px 32px -14px rgba(0, 0, 0, .7); }
+.founder figcaption { display: flex; flex-direction: column; font-size: .95rem; color: var(--foam-2); line-height: 1.3; }
+.founder figcaption b { font-family: var(--display); font-size: 1.5rem; font-weight: 600; color: var(--foam); letter-spacing: -.01em; margin-top: 2px; }
 .fine { font-size: .8rem !important; color: var(--foam-3) !important; margin-top: var(--s6) !important; padding-top: var(--s3); border-top: 1px solid var(--line-d); max-width: none !important; }
 
 /* click ripples on deep water */

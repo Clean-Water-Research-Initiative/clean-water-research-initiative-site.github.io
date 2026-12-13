@@ -10,17 +10,17 @@ const MODES = {
     noun: (u) => `Each drop is ${u === 1 ? 'one test' : u.toLocaleString('en-US') + ' tests'}.`,
     fmt: (n) => Math.floor(n).toLocaleString('en-US'),
     note: 'Standard coliform tests cost $20 to $50 each. DeepScope’s estimated cost is $0.44 per test.',
-    why: 'At 44 cents a test, a community can check its water every week instead of once a year, and catch contamination before people get sick.',
+    why: 'At 44 cents a test, a community can afford to test its water far more often, and catch contamination before people get sick.',
   },
   spill: {
-    a: { label: 'Booms and skimmers', unit: 'tons of oil recovered' },
-    b: { label: 'Plant-based gels', unit: 'tons of oil, in raw materials' },
+    a: { label: 'Booms and skimmers', unit: 'tons of oil, full recovery cost' },
+    b: { label: 'Gel raw materials', unit: 'tons of oil, raw-material cost only' },
     calc: (x) => ({ aMin: x / 12500, aMax: x / 12500, b: x / 44.85 }),
     units: [0.1, 0.2, 0.5, 1, 2, 5, 10, 20],
     noun: (u) => `Each drop is ${u < 1 ? u + ' ton' : u + (u === 1 ? ' ton' : ' tons')} of oil.`,
     fmt: (n) => (n < 1 ? n.toFixed(2) : n < 10 ? n.toFixed(1) : Math.round(n).toLocaleString('en-US')),
-    note: 'Mechanical recovery costs about $12,500 per metric ton of oil. Guar gum gels need about $44.85 in raw materials per ton, before containment booms and deployment, and they can be reused.',
-    why: 'Cheaper, reusable cleanup lets responders treat more of a spill, and recover the oil instead of leaving it in the sea.',
+    note: 'Not a like-for-like total: mechanical recovery costs about $12,500 per metric ton of oil all-in, while $44.85 per ton is only the raw materials for guar gum gels, before containment booms, labor, and deployment. Source: the hydrogel preprint.',
+    why: 'Low-cost, reusable materials could let responders treat more of a spill, and recover the oil instead of leaving it in the sea.',
   },
 };
 
@@ -46,6 +46,7 @@ export function initCalc({ reduced }) {
   function render(fresh) {
     const M = MODES[mode], x = BUDGETS[+range.value];
     out.textContent = money(x); range.setAttribute('aria-valuetext', money(x));
+    range.style.setProperty('--p', (+range.value / 6) * 100 + '%');
     const r = M.calc(x);
     const unit = M.units.find((u) => r.b / u <= 220) || M.units[M.units.length - 1];
     $('cLabelA').textContent = M.a.label; $('cUnitA').textContent = M.a.unit;

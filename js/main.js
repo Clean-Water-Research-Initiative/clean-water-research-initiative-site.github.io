@@ -8,7 +8,7 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.documentElement.classList.add('js');
 
 const safe = (fn) => { try { fn({ reduced }); } catch (err) { console.error(err); } };
-[initHero, initCalc, initScope, initSpill, initLab, initChrome, initPipe, initLedger, initClose, initRipples, initReveal].forEach(safe);
+[initHero, initCalc, initSlides, initScope, initSpill, initLab, initChrome, initPipe, initLedger, initClose, initRipples, initReveal].forEach(safe);
 
 // top bar + depth gauge
 function initChrome() {
@@ -38,10 +38,44 @@ function initChrome() {
   document.querySelectorAll('[data-section]').forEach((s) => io.observe(s));
 }
 
+// project slides
+function initSlides({ reduced }) {
+  const track = document.getElementById('slides');
+  const cards = [...track.querySelectorAll('.slide-card')];
+  const dots = document.querySelectorAll('.slide-dots button');
+  const go = (i) => {
+    i = Math.max(0, Math.min(cards.length - 1, i));
+    track.scrollTo({ left: cards[i].offsetLeft - track.offsetLeft, behavior: reduced ? 'auto' : 'smooth' });
+  };
+  const current = () => {
+    const x = track.scrollLeft;
+    let best = 0;
+    cards.forEach((c, k) => { if (Math.abs(c.offsetLeft - track.offsetLeft - x) < Math.abs(cards[best].offsetLeft - track.offsetLeft - x)) best = k; });
+    return best;
+  };
+  const sync = () => {
+    const i = current();
+    dots.forEach((d, k) => d.toggleAttribute('aria-current', k === i));
+    document.getElementById('slidePrev').disabled = i === 0;
+    document.getElementById('slideNext').disabled = i === cards.length - 1;
+  };
+  document.getElementById('slidePrev').addEventListener('click', () => go(current() - 1));
+  document.getElementById('slideNext').addEventListener('click', () => go(current() + 1));
+  dots.forEach((d) => d.addEventListener('click', () => go(+d.dataset.i)));
+  track.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); }
+  });
+  let raf = 0;
+  track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(sync); }, { passive: true });
+  track.tabIndex = 0;
+  sync();
+}
+
 // bench to tap pipe
 function initPipe() {
   const NODES = [
-    ['Advance the science', 'Peer-reviewed methods with full statistics and reported uncertainty, so others can test, reproduce, and build on the results.'],
+    ['Advance the science', 'Open-access, peer-reviewed studies with full methods and statistics, so anyone can test, reproduce, and build on the results for free.'],
     ['Give engineers validated tools', 'Performance measured against recognized benchmarks such as UNICEF’s Target Product Profile, and materials characterized across real oil viscosities.'],
     ['Lower the cost of protection', 'Screening that returns results in minutes for under a dollar, and treatment candidates for contaminants that resist conventional removal.'],
     ['Put numbers behind decisions', 'Cost and efficacy evidence to weigh: $0.44 per test against $20 to $50, and about $44.85 in raw materials per metric ton of oil against $12,500 for mechanical recovery.'],

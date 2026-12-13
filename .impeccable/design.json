@@ -1,0 +1,596 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T00:00:00Z",
+  "title": "Design System: Clean Water Research Initiative",
+  "extensions": {
+    "colorMeta": {
+      "amber": {
+        "role": "primary",
+        "displayName": "Reagent Amber",
+        "canonical": "#f5b841",
+        "oklch": "oklch(81.9% 0.147 80.3)",
+        "tonalRamp": [
+          "#120900",
+          "#312000",
+          "#543a01",
+          "#7a5606",
+          "#a07418",
+          "#ca9422",
+          "#f5b841",
+          "#ffeccd"
+        ],
+        "purpose": "The only signal: selected, live, winning, threshold, primary in-instrument action, focus."
+      },
+      "amber-ink": {
+        "role": "primary",
+        "displayName": "Amber Ink",
+        "canonical": "#3a2600",
+        "oklch": "oklch(28.6% 0.059 78.6)",
+        "tonalRamp": [
+          "#120900",
+          "#312103",
+          "#513c17",
+          "#705a36",
+          "#917954",
+          "#b39a75",
+          "#d9c099",
+          "#feeccf"
+        ],
+        "purpose": "Text on amber fills."
+      },
+      "teal": {
+        "role": "secondary",
+        "displayName": "Instrument Teal",
+        "canonical": "#5fb3c2",
+        "oklch": "oklch(72.0% 0.084 210.5)",
+        "tonalRamp": [
+          "#000e11",
+          "#022930",
+          "#094852",
+          "#146976",
+          "#348b99",
+          "#59adbc",
+          "#7fd3e3",
+          "#cef7ff"
+        ],
+        "purpose": "Progress and completion: depth-gauge fill, done steps, passed nodes, measured bars."
+      },
+      "glass": {
+        "role": "secondary",
+        "displayName": "Lens Glass",
+        "canonical": "#7fd1dc",
+        "oklch": "oklch(81.2% 0.081 206.6)",
+        "tonalRamp": [
+          "#000e10",
+          "#032a2e",
+          "#004950",
+          "#036a75",
+          "#368b96",
+          "#5badb8",
+          "#82d4df",
+          "#ccf8fe"
+        ],
+        "purpose": "Small in-instrument titles, live tag, status lines."
+      },
+      "sky": {
+        "role": "neutral",
+        "displayName": "Sky",
+        "canonical": "#eef6f4",
+        "oklch": "oklch(96.7% 0.009 179.6)",
+        "tonalRamp": [
+          "#041726",
+          "#06223a",
+          "#08304a",
+          "#0b3f59",
+          "#0d5068",
+          "#146a85",
+          "#2f8ea3",
+          "#d9eeeb"
+        ],
+        "purpose": "The sunlit surface; frosted top bar."
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface Water",
+        "canonical": "#d9eeeb",
+        "oklch": "oklch(93.3% 0.023 186.5)",
+        "tonalRamp": [
+          "#041726",
+          "#06223a",
+          "#08304a",
+          "#0b3f59",
+          "#0d5068",
+          "#146a85",
+          "#2f8ea3",
+          "#d9eeeb"
+        ],
+        "purpose": "Bottom of the hero gradient, above the waterline."
+      },
+      "photic": {
+        "role": "neutral",
+        "displayName": "Photic Teal",
+        "canonical": "#2f8ea3",
+        "oklch": "oklch(60.1% 0.091 215.6)",
+        "tonalRamp": [
+          "#041726",
+          "#06223a",
+          "#08304a",
+          "#0b3f59",
+          "#0d5068",
+          "#146a85",
+          "#2f8ea3",
+          "#d9eeeb"
+        ],
+        "purpose": "Brand droplet, favicon, scrollbar thumb."
+      },
+      "waterline": {
+        "role": "neutral",
+        "displayName": "Waterline",
+        "canonical": "#146a85",
+        "oklch": "oklch(48.9% 0.087 225.0)",
+        "tonalRamp": [
+          "#041726",
+          "#06223a",
+          "#08304a",
+          "#0b3f59",
+          "#0d5068",
+          "#146a85",
+          "#2f8ea3",
+          "#d9eeeb"
+        ],
+        "purpose": "Hand-off from hero canvas water to the first underwater band (hard-coded, not a custom property)."
+      },
+      "mid": {
+        "role": "neutral",
+        "displayName": "Mid-water",
+        "canonical": "#0d5068",
+        "oklch": "oklch(43.7% 0.079 226.6)",
+        "tonalRamp": [
+          "#041726",
+          "#06223a",
+          "#08304a",
+          "#0b3f59",
+          "#0d5068",
+          "#146a85",
+          "#2f8ea3",
+          "#d9eeeb"
+        ],
+        "purpose": "Research and DeepScope bands."
+      },
+      "deep": {
+        "role": "neutral",
+        "displayName": "Deep",
+        "canonical": "#0b3f59",
+        "oklch": "oklch(34.9% 0.069 236.3)",
+        "tonalRamp": [
+          "#041726",
+          "#06223a",
+          "#08304a",
+          "#0b3f59",
+          "#0d5068",
+          "#146a85",
+          "#2f8ea3",
+          "#d9eeeb"
+        ],
+        "purpose": "Hydrogels band."
+      },
+      "deeper": {
+        "role": "neutral",
+        "displayName": "Deeper",
+        "canonical": "#08304a",
+        "oklch": "oklch(29.7% 0.064 242.6)",
+        "tonalRamp": [
+          "#041726",
+          "#06223a",
+          "#08304a",
+          "#0b3f59",
+          "#0d5068",
+          "#146a85",
+          "#2f8ea3",
+          "#d9eeeb"
+        ],
+        "purpose": "MOF band."
+      },
+      "abyss": {
+        "role": "neutral",
+        "displayName": "Abyss",
+        "canonical": "#06223a",
+        "oklch": "oklch(24.5% 0.057 248.2)",
+        "tonalRamp": [
+          "#041726",
+          "#06223a",
+          "#08304a",
+          "#0b3f59",
+          "#0d5068",
+          "#146a85",
+          "#2f8ea3",
+          "#d9eeeb"
+        ],
+        "purpose": "Lab-to-tap and recognition bands."
+      },
+      "floor": {
+        "role": "neutral",
+        "displayName": "Sea Floor",
+        "canonical": "#041726",
+        "oklch": "oklch(19.7% 0.040 244.1)",
+        "tonalRamp": [
+          "#041726",
+          "#06223a",
+          "#08304a",
+          "#0b3f59",
+          "#0d5068",
+          "#146a85",
+          "#2f8ea3",
+          "#d9eeeb"
+        ],
+        "purpose": "The close and the body background."
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#0d2a38",
+        "oklch": "oklch(27.0% 0.043 232.5)",
+        "tonalRamp": [
+          "#000d16",
+          "#0a2735",
+          "#274453",
+          "#456272",
+          "#648293",
+          "#84a4b5",
+          "#a9cadc",
+          "#ddf2ff"
+        ],
+        "purpose": "Primary text above the waterline; solid button on light."
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#33566a",
+        "oklch": "oklch(43.5% 0.052 234.8)",
+        "tonalRamp": [
+          "#000d16",
+          "#022839",
+          "#214457",
+          "#3f6377",
+          "#5e8398",
+          "#7fa4bb",
+          "#a4cae2",
+          "#def2fe"
+        ],
+        "purpose": "Secondary text above the waterline."
+      },
+      "foam": {
+        "role": "neutral",
+        "displayName": "Foam",
+        "canonical": "#eef8f7",
+        "oklch": "oklch(97.1% 0.011 189.8)",
+        "tonalRamp": [
+          "#060d0c",
+          "#1e2625",
+          "#3a4241",
+          "#57605f",
+          "#767f7e",
+          "#97a1a0",
+          "#bdc6c5",
+          "#e7f1f0"
+        ],
+        "purpose": "Primary text below the waterline; solid button on dark."
+      },
+      "foam-2": {
+        "role": "neutral",
+        "displayName": "Foam 2",
+        "canonical": "#c4e0e4",
+        "oklch": "oklch(85.4% 0.036 209.8)",
+        "tonalRamp": [
+          "#000e11",
+          "#0b292e",
+          "#28454a",
+          "#466369",
+          "#658389",
+          "#85a5ab",
+          "#aacbd1",
+          "#d4f6fc"
+        ],
+        "purpose": "Secondary text below the waterline."
+      },
+      "foam-3": {
+        "role": "neutral",
+        "displayName": "Foam 3",
+        "canonical": "#9fc6ce",
+        "oklch": "oklch(73.8% 0.050 212.9)",
+        "tonalRamp": [
+          "#000e12",
+          "#042930",
+          "#1b474f",
+          "#3a656e",
+          "#5a858f",
+          "#7aa7b1",
+          "#9fcdd7",
+          "#d2f6fe"
+        ],
+        "purpose": "Citations, units, ticks, illustration notes; deep water or darker at small sizes."
+      },
+      "line-dark": {
+        "role": "neutral",
+        "displayName": "Dark Hairline",
+        "canonical": "rgba(181, 214, 220, .18)",
+        "purpose": "1px rules on dark water."
+      },
+      "line-light": {
+        "role": "neutral",
+        "displayName": "Light Hairline",
+        "canonical": "rgba(13, 42, 56, .14)",
+        "purpose": "1px rules on light water."
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero title only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project names."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "One impact sentence closing an instrument."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Hero lede and project leads; key figures bolded in amber."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs, about 36em measure; 16px under 720px."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Tags, legends, tray titles, ledger groups; sentence case, 0.78-0.92rem."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Measured or computed numbers only, tabular."
+      }
+    },
+    "shadows": [
+      {
+        "name": "submerged-instrument",
+        "value": "inset 0 0 0 1px rgba(181,214,220,.18), 0 40px 80px -50px rgba(0,0,0,.6)",
+        "purpose": "Calculator housing and instrument stages."
+      },
+      {
+        "name": "ink-button-pool",
+        "value": "0 8px 20px -10px rgba(6,34,58,.55)",
+        "purpose": "Solid buttons on light water."
+      },
+      {
+        "name": "reagent-glow",
+        "value": "0 8px 22px -12px rgba(245,184,65,.7)",
+        "purpose": "Amber buttons; amber drop-shadow on tracer and highlighted instrument."
+      },
+      {
+        "name": "verdict-pill",
+        "value": "0 14px 30px -10px rgba(0,0,0,.6)",
+        "purpose": "Verdict floating over the microscope lens."
+      },
+      {
+        "name": "hairline-under",
+        "value": "0 1px 0 rgba(13,42,56,.14)",
+        "purpose": "Top bar underline on light water (dark-water variant uses line-dark)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-buoyant",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "House ease for lifts, reveals, fills, panel rises."
+      },
+      {
+        "name": "state",
+        "value": ".25s",
+        "purpose": "Colour and border state changes."
+      },
+      {
+        "name": "lift",
+        "value": ".35s",
+        "purpose": "Button lift, droplet scale."
+      },
+      {
+        "name": "reveal",
+        "value": ".9s",
+        "purpose": "Scroll reveal: 26px rise and fade, only when JS opts in."
+      },
+      {
+        "name": "bob",
+        "value": "5.5s ease-in-out infinite",
+        "purpose": "Hero drops floating."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "All animation and transition durations collapse to .001ms; smooth scroll off."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide",
+        "value": "1180px"
+      },
+      {
+        "name": "gauge-labels",
+        "value": "1100px"
+      },
+      {
+        "name": "stack",
+        "value": "980px"
+      },
+      {
+        "name": "bar-collapse",
+        "value": "820px"
+      },
+      {
+        "name": "mobile",
+        "value": "720px"
+      },
+      {
+        "name": "gauge-hide",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Solid Button",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "Default action on light water; inverts to foam on dark water.",
+      "html": "<button class=\"ds-btn ds-btn-solid\">Explore our work</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:.5em;padding:.8em 1.35em;border-radius:999px;font:600 .95rem/1.1 var(--body,Figtree,system-ui,sans-serif);border:1.5px solid transparent;cursor:pointer;transition:transform .35s cubic-bezier(.16,1,.3,1),background-color .25s,color .25s,border-color .25s}.ds-btn:hover{transform:translateY(-2px)}.ds-btn:active{transform:translateY(0) scale(.98)}.ds-btn:focus-visible{outline:2px solid #f5b841;outline-offset:3px}.ds-btn-solid{background:#0d2a38;color:#eef8f7;box-shadow:0 8px 20px -10px rgba(6,34,58,.55)}.ds-btn-solid:hover{background:#0d5068}"
+    },
+    {
+      "name": "Amber Instrument Action",
+      "kind": "button",
+      "refersTo": "button-amber",
+      "description": "The single primary action inside an instrument.",
+      "html": "<div class=\"ds-water\"><button class=\"ds-btn ds-btn-amber\">Classify this slide</button></div>",
+      "css": ".ds-water{background:#0b3f59;padding:24px;border-radius:14px}.ds-btn{display:inline-flex;align-items:center;gap:.5em;padding:.8em 1.35em;border-radius:999px;font:600 .95rem/1.1 Figtree,system-ui,sans-serif;border:1.5px solid transparent;cursor:pointer;transition:transform .35s cubic-bezier(.16,1,.3,1),background-color .25s}.ds-btn:hover{transform:translateY(-2px)}.ds-btn:active{transform:translateY(0) scale(.98)}.ds-btn:focus-visible{outline:2px solid #f5b841;outline-offset:3px}.ds-btn-amber{background:#f5b841;color:#3a2600;box-shadow:0 8px 22px -12px rgba(245,184,65,.7)}.ds-btn-amber:hover{background:#ffc85c}"
+    },
+    {
+      "name": "Line and Ghost Buttons (dark)",
+      "kind": "button",
+      "refersTo": "button-line-light",
+      "description": "Secondary and reset actions underwater.",
+      "html": "<div class=\"ds-water\"><button class=\"ds-btn ds-line\">Squeeze out the oil</button> <button class=\"ds-btn ds-ghost\">Reset</button></div>",
+      "css": ".ds-water{background:#0b3f59;padding:24px;border-radius:14px;display:flex;gap:8px}.ds-btn{display:inline-flex;align-items:center;padding:.62em 1.1em;border-radius:999px;font:600 .88rem/1.1 Figtree,system-ui,sans-serif;border:1.5px solid transparent;background:transparent;cursor:pointer;transition:transform .35s cubic-bezier(.16,1,.3,1),background-color .25s,color .25s,border-color .25s}.ds-btn:hover{transform:translateY(-2px)}.ds-btn:focus-visible{outline:2px solid #f5b841;outline-offset:3px}.ds-line{border-color:rgba(238,248,247,.5);color:#eef8f7}.ds-line:hover{border-color:#eef8f7;background:rgba(238,248,247,.07)}.ds-ghost{color:#c4e0e4;padding-inline:.6em}.ds-ghost:hover{color:#eef8f7}"
+    },
+    {
+      "name": "Status Tags",
+      "kind": "chip",
+      "refersTo": "tag-published",
+      "description": "Publication status: peer-reviewed, preprint, in progress.",
+      "html": "<div class=\"ds-water\"><span class=\"ds-tag ds-pub\">Peer-reviewed</span><span class=\"ds-tag ds-pre\">Preprint</span><span class=\"ds-tag ds-live\"><span class=\"ds-pulse\"></span>In progress</span></div>",
+      "css": ".ds-water{background:#0d5068;padding:20px;border-radius:14px;display:flex;gap:10px;flex-wrap:wrap}.ds-tag{display:inline-flex;align-items:center;gap:7px;font:600 .78rem Figtree,system-ui,sans-serif;padding:4px 11px;border-radius:999px}.ds-pub{background:#f5b841;color:#3a2600}.ds-pre{background:#eef8f7;color:#0d2a38}.ds-live{background:rgba(127,209,220,.16);color:#7fd1dc;box-shadow:inset 0 0 0 1px rgba(127,209,220,.4)}.ds-pulse{width:8px;height:8px;border-radius:50%;background:#7fd1dc;animation:ds-pulse 1.8s ease-in-out infinite}@keyframes ds-pulse{50%{opacity:.3;transform:scale(.7)}}@media (prefers-reduced-motion:reduce){.ds-pulse{animation:none}}"
+    },
+    {
+      "name": "Filter Chips",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "Hairline pill filters; selected inverts to foam.",
+      "html": "<div class=\"ds-water\"><button class=\"ds-chip\" aria-pressed=\"true\">All</button><button class=\"ds-chip\" aria-pressed=\"false\">Awards</button><button class=\"ds-chip\" aria-pressed=\"false\">Funding</button></div>",
+      "css": ".ds-water{background:#06223a;padding:20px;border-radius:14px;display:flex;gap:8px}.ds-chip{padding:8px 16px;border-radius:999px;border:1px solid rgba(181,214,220,.18);background:none;font:600 .9rem Figtree,system-ui,sans-serif;color:#c4e0e4;cursor:pointer;transition:all .25s}.ds-chip:hover{color:#eef8f7;border-color:#9fc6ce}.ds-chip:focus-visible{outline:2px solid #f5b841;outline-offset:3px}.ds-chip[aria-pressed=true]{background:#eef8f7;color:#0d2a38;border-color:#eef8f7}"
+    },
+    {
+      "name": "Segmented Choice",
+      "kind": "input",
+      "refersTo": "segment-option",
+      "description": "Three-up radio choice inside an instrument; checked is amber-bordered.",
+      "html": "<div class=\"ds-water\"><label class=\"ds-seg\"><input type=\"radio\" name=\"o\" checked><span>Guar gum<small>2.88 g/g</small></span></label><label class=\"ds-seg\"><input type=\"radio\" name=\"o\"><span>Pectin<small>1.78 g/g</small></span></label><label class=\"ds-seg\"><input type=\"radio\" name=\"o\"><span>Agarose<small>1.39 g/g</small></span></label></div>",
+      "css": ".ds-water{background:#0b3f59;padding:20px;border-radius:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;color:#eef8f7}.ds-seg{position:relative}.ds-seg input{position:absolute;opacity:0;inset:0;cursor:pointer}.ds-seg span{display:flex;flex-direction:column;gap:2px;padding:9px 10px;border-radius:9px;border:1px solid rgba(181,214,220,.18);font:600 .88rem/1.2 Figtree,system-ui,sans-serif;transition:border-color .2s,background-color .2s}.ds-seg small{font-size:.7rem;font-weight:500;color:#9fc6ce}.ds-seg:hover span{background:rgba(238,248,247,.05)}.ds-seg input:checked+span{border-color:#f5b841;background:rgba(245,184,65,.1)}.ds-seg input:focus-visible+span{outline:2px solid #f5b841;outline-offset:2px}"
+    },
+    {
+      "name": "Range Slider",
+      "kind": "input",
+      "refersTo": "instrument-housing",
+      "description": "Amber-progress track with ringed foam thumb.",
+      "html": "<div class=\"ds-water\"><input class=\"ds-range\" type=\"range\" value=\"40\" style=\"--p:40%\"></div>",
+      "css": ".ds-water{background:#0b3f59;padding:24px;border-radius:14px}.ds-range{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent}.ds-range::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,#f5b841 var(--p,40%),rgba(238,248,247,.2) var(--p,40%))}.ds-range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:#eef8f7;border:4px solid #f5b841;box-shadow:0 4px 10px rgba(0,0,0,.35)}.ds-range::-moz-range-track{height:4px;border-radius:4px;background:rgba(238,248,247,.2)}.ds-range::-moz-range-progress{height:4px;border-radius:4px;background:#f5b841}.ds-range::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#eef8f7;border:4px solid #f5b841}.ds-range:focus-visible{outline:2px solid #f5b841;outline-offset:3px}"
+    },
+    {
+      "name": "Instrument Panel with Figure",
+      "kind": "card",
+      "refersTo": "instrument-panel",
+      "description": "The only contained surface: a recessed translucent panel with a mono readout and an illustration note.",
+      "html": "<div class=\"ds-water\"><div class=\"ds-panel\"><p class=\"ds-name\">Tests the budget buys</p><p class=\"ds-n\">11,363</p><p class=\"ds-note\">Illustration drawn for this page. Not data from the study.</p></div></div>",
+      "css": ".ds-water{background:#0b3f59;padding:28px}.ds-panel{background:rgba(4,23,38,.45);border-radius:14px;padding:24px;box-shadow:inset 0 0 0 1px rgba(181,214,220,.18),0 40px 80px -50px rgba(0,0,0,.6);color:#eef8f7;font-family:Figtree,system-ui,sans-serif}.ds-name{margin:0 0 10px;font-weight:600;color:#c4e0e4}.ds-n{margin:0;font:400 clamp(1.6rem,3vw,2.4rem)/1 'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:#f5b841}.ds-note{margin:16px 0 0;font-size:.78rem;line-height:1.45;color:#9fc6ce}.ds-note::before{content:'';display:inline-block;width:7px;height:7px;border-radius:2px;border:1.5px solid currentColor;margin-right:7px;vertical-align:1px}"
+    },
+    {
+      "name": "Depth Gauge",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Fixed droplet-stop navigation tracking descent; active stop in teal.",
+      "html": "<nav class=\"ds-depth\"><span class=\"ds-line\"><span class=\"ds-fill\"></span></span><a href=\"#\"><span class=\"ds-l\">Surface</span><svg class=\"ds-dd\" viewBox=\"0 0 24 32\"><path d=\"M12 1C12 1 2 13.5 2 20.5a10 10 0 0 0 20 0C22 13.5 12 1 12 1Z\"/></svg></a><a href=\"#\" class=\"on\"><span class=\"ds-l\">Impact</span><svg class=\"ds-dd\" viewBox=\"0 0 24 32\"><path d=\"M12 1C12 1 2 13.5 2 20.5a10 10 0 0 0 20 0C22 13.5 12 1 12 1Z\"/></svg></a><a href=\"#\"><span class=\"ds-l\">DeepScope</span><svg class=\"ds-dd\" viewBox=\"0 0 24 32\"><path d=\"M12 1C12 1 2 13.5 2 20.5a10 10 0 0 0 20 0C22 13.5 12 1 12 1Z\"/></svg></a></nav>",
+      "css": ".ds-depth{position:relative;display:inline-flex;flex-direction:column;gap:18px;align-items:flex-end;padding:16px 16px 16px 40px;background:#0b3f59;color:#eef8f7;border-radius:14px;font:500 .78rem Figtree,system-ui,sans-serif}.ds-line{position:absolute;right:21px;top:24px;bottom:24px;width:2px;background:rgba(238,248,247,.18);border-radius:2px}.ds-fill{position:absolute;left:0;right:0;top:0;height:50%;background:#5fb3c2;border-radius:2px}.ds-depth a{position:relative;display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}.ds-dd{width:12px;height:15px;fill:currentColor;opacity:.35;transition:transform .35s cubic-bezier(.16,1,.3,1),opacity .3s}.ds-l{opacity:0;transform:translateX(6px);transition:opacity .25s,transform .35s cubic-bezier(.16,1,.3,1)}.ds-depth a:hover .ds-l,.ds-depth a:focus-visible .ds-l,.ds-depth a.on .ds-l{opacity:1;transform:none}.ds-depth a:hover .ds-dd{opacity:.9}.ds-depth a.on .ds-dd{opacity:1;fill:#5fb3c2;transform:scale(1.35)}.ds-depth a:focus-visible{outline:2px solid #f5b841;outline-offset:3px;border-radius:4px}"
+    },
+    {
+      "name": "Ruled Ledger Row",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Hairline-ruled index rows instead of cards; hover washes in from the left.",
+      "html": "<ul class=\"ds-ledger\"><li><b>Regeneron ISEF</b><span>4th Place Grand Award</span><em>2026</em></li><li><b>Stockholm Junior Water Prize</b><span>National Runner-Up</span><em>2026</em></li></ul>",
+      "css": ".ds-ledger{list-style:none;margin:0;padding:12px 24px;background:#06223a;color:#eef8f7;font-family:Figtree,system-ui,sans-serif;border-radius:14px}.ds-ledger li{display:grid;grid-template-columns:1.5fr 1.2fr 4em;gap:24px;align-items:baseline;padding:18px 0;border-bottom:1px solid rgba(181,214,220,.18);transition:background-color .3s}.ds-ledger li:hover{background:linear-gradient(90deg,rgba(95,179,194,.08),transparent 70%)}.ds-ledger b{font:600 clamp(1.1rem,1.7vw,1.4rem)/1.25 'Bricolage Grotesque',Figtree,sans-serif;letter-spacing:-.015em}.ds-ledger span{color:#c4e0e4;font-size:.95rem}.ds-ledger em{font-style:normal;font-variant-numeric:tabular-nums;font-size:.95rem;text-align:right}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Water Column",
+    "overview": "The page is one continuous descent. It opens on a pale, sunlit surface with dark ink type. A live canvas waterline crosses the lower first viewport, and below it every section sits a little deeper, from a teal waterline down through mid-water and abyss to the sea floor. Colour does the wayfinding: how dark the water is tells you how far down you are, and a droplet-marked depth gauge on the right edge names the stop.\n\nContent under the surface is not laid out as a grid of cards. Each project is a working instrument (a microscope eyepiece, a spill tank, a lab bench and beaker, a budget calculator, a lab-to-tap pipe) set into open water, with its context in ruled rows of hairline-divided text around it. The density is that of a research notebook, not a brochure: measured figures in a monospace, short plain-language leads, and the technical depth kept behind \"For researchers\" disclosures. One warm colour, reagent amber, is the only signal. It marks what is live, selected, published, or crossing a threshold.\n\nMotion is buoyant and decelerating: drops bob and fall, bars fill on entry, panels rise. Everything honours `prefers-reduced-motion`. Every simulation is labelled as an illustration in a small hollow-square note.",
+    "keyCharacteristics": [
+      "A light-to-dark vertical gradient of water as the page's spine; no section returns to light after the waterline.",
+      "Ink type above the waterline, foam type below it.",
+      "Reagent amber as the single signal colour, used sparingly against cool water.",
+      "Instruments are the only contained surfaces; everything else is ruled with 1px foam hairlines.",
+      "Bricolage Grotesque display, Figtree body, JetBrains Mono for measured figures only.",
+      "The droplet is the one recurring mark."
+    ],
+    "rules": [
+      {
+        "name": "The Reagent Rule",
+        "body": "Amber is the only signal colour. It appears where something is selected, live, measured as the winner, or crossing a threshold. It is never a section background, never decoration, and never used for body text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Descent Rule",
+        "body": "Section backgrounds only get darker as the page scrolls, stepping down the water ramp in order. Text flips from ink to foam at the waterline and stays foam to the floor.",
+        "section": "colors"
+      },
+      {
+        "name": "The Shallow-Water Legibility Rule",
+        "body": "Foam 3 and Lens Glass at small sizes belong on Deep water or darker. On Waterline and Mid-water, small secondary text steps up to Foam 2 or Foam.",
+        "section": "colors"
+      },
+      {
+        "name": "The Measured Figure Rule",
+        "body": "JetBrains Mono is for numbers an instrument measured or computed. Labels, prose, and headings never use it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Every label is sentence case at normal tracking. Hierarchy comes from weight and colour, not uppercase or letter-spacing.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "Under the water, structure is drawn with 1px foam hairlines (line-dark) between rows, not with filled cards. Lists, ledgers, results tables, readouts, and disclosures are ruled.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Droplet Mark Rule",
+        "body": "The droplet is the only recurring glyph. New markers, counters, and progress indicators use the droplet mask before they use any new icon.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do step section backgrounds down the water ramp (sky, surface, waterline, mid, deep, deeper, abyss, floor) in order.",
+      "Do reserve amber for the selected, live, winning, or threshold value, and for the single primary action in an instrument.",
+      "Do set measured and computed numbers in JetBrains Mono with tabular numerals.",
+      "Do rule rows with 1px line-dark hairlines and keep content in open water around the instruments.",
+      "Do use full pills (999px) for every button, tag, chip, and tab.",
+      "Do label every simulation with the hollow-square illustration note.",
+      "Do keep small foam-3 and glass text on deep water or darker.",
+      "Do honour `prefers-reduced-motion`; the house ease is cubic-bezier(.16, 1, .3, 1)."
+    ],
+    "donts": [
+      "Don't return to a light background after the waterline.",
+      "Don't introduce a second warm or signal colour; teal and glass mark progress and status, never alerts.",
+      "Don't wrap prose, stats, or list items in filled cards; containers are for instruments.",
+      "Don't use JetBrains Mono for labels, headings, or prose.",
+      "Don't set labels in uppercase or with wide letter-spacing, and don't place a small label above a heading.",
+      "Don't use hard, zero-blur, or offset shadows; shadows are soft pools with negative spread.",
+      "Don't add new icon glyphs where the droplet mask can carry the meaning."
+    ]
+  }
+}

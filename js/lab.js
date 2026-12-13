@@ -23,8 +23,9 @@ export function initLab({ reduced }) {
     });
   });
 
-  // concept beaker
+  // concept beaker (optional)
   const canvas = document.getElementById('beakerCanvas');
+  if (!canvas) return;
   const ctx = canvas.getContext('2d');
   const W = 420, H = 440, dpr = Math.min(window.devicePixelRatio || 1, 2);
   canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

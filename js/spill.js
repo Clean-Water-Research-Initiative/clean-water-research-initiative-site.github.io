@@ -145,7 +145,9 @@ export function initSpill({ reduced }) {
     fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     fctx.imageSmoothingEnabled = true;
     fctx.globalCompositeOperation = 'source-over';
+    fctx.filter = `blur(${(1.4 * dpr).toFixed(1)}px)`;
     fctx.drawImage(oilCanvas, 0, 0, GX * CELL, GY * CELL);
+    fctx.filter = 'none';
     // gloss: soft specular streaks that only land on the oil
     fctx.globalCompositeOperation = 'source-atop';
     const gl = fctx.createLinearGradient(slick.cx - slick.R, slick.cy - slick.R, slick.cx + slick.R, slick.cy + slick.R);

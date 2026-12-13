@@ -232,7 +232,7 @@ export function initScope({ reduced }) {
   const go = document.getElementById('raceGo');
   const slow = document.getElementById('raceSlow'), fast = document.getElementById('raceFast');
   const slowR = document.getElementById('raceSlowR'), fastR = document.getElementById('raceFastR');
-  go.addEventListener('click', () => {
+  if (go) go.addEventListener('click', () => {
     go.disabled = true;
     const dur = reduced ? 1 : 4200, t0 = performance.now();
     const fastShare = (20 / 60) / 48; // 20 minutes of a 48-hour incubation
